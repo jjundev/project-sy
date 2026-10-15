@@ -1,0 +1,13 @@
+{
+  "reference_filename": "index.html",
+  "reference_sha256": "866ef4d399319fc10aac24e776e71cdde03cafe2f3ef316a271746125e11126d",
+  "css_sha256": "7129bba93eaa295434f2fe81bdd18d45348b0c201a62d2700e81b96450600279",
+  "canvas": [
+    1600,
+    1000
+  ],
+  "sample_passages": 8,
+  "sample_sentences": 61,
+  "sample_total_pages": 85,
+  "preserved": "Entire reference CSS cascade. Runtime parameterizes content; vocabulary/grammar panels scroll when needed; pagination is capped by available chunks to prevent empty pages."
+}

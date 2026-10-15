@@ -1,0 +1,4 @@
+interface:
+  display_name: "영어 PDF → 학습 HTML"
+  short_description: "영어 해석 PDF를 샘플 디자인 그대로 구절 클릭형 학습 HTML로 변환"
+  default_prompt: "$english-reading-html로 이 PDF를 처음 샘플 디자인을 유지한 학습 HTML로 만들어줘."
