@@ -31,6 +31,17 @@ PDF 하나를 받아 학생이 의미 단위로 끊어 읽으며 구절 뜻을 �
    - **문법·구문 포인트(`note`)**: 긴 줄글 대신 `\n`으로 나눈 2–4개의 짧은 핵심 포인트(`- ...`)로 작성한다. 지문 제목·요약과 표지 정보도 실제 입력에 맞춘다.
    - **지문 전체 정리(`wrapup`)**: 각 지문의 마지막 문장 뒤에 표시되는 다이어그램형 구조 정리(`takeaway`, `layout`: `flow`/`contrast`/`problem_solution`, `nodes`, `concepts`)를 기본으로 작성한다.
    - **지문 확인 퀴즈(`quizzes`)**: 정리 화면 다음에 이어지는 3–4문항 퀴즈를 기본으로 작성한다. **내용 이해(`comprehension`) 1–2문항 + 해석·문법·어휘(`language`/`grammar`/`vocab`) 1–2문항**을 섞고, 객관식(`choice`)과 단답형(`short`)을 함께 구성한다.
+   - **대량 지문 병렬 작성 (`8지문 이상` 또는 `60문장 이상`)**: 한 번에 쓰기 무거우면 배치로 나눠 병렬 서브에이전트로 작성하고 메인에서 병합한다(동일 파일 동시 수정 금지, **한 웨이브당 최대 10개**).
+     ```bash
+     python3 "$SKILL_DIR/scripts/batch_tools.py" split "$WORK_DIR/source.json" --out-dir "$WORK_DIR/batches" --batch-size 6 --max-sentences 70
+     # 각 서브에이전트는 자기 b{i}_source.json → b{i}_out.json 작성 후 아래 검증만 수행하고 1줄 요약 반환
+     python3 "$SKILL_DIR/scripts/batch_tools.py" validate "$WORK_DIR/batches/b1_source.json" "$WORK_DIR/batches/b1_out.json"
+     # 모든 배치 통과 후 메인에서 meta.json을 작성하고 병합
+     python3 "$SKILL_DIR/scripts/batch_tools.py" merge "$WORK_DIR/source.json" --batches-dir "$WORK_DIR/batches" --meta "$WORK_DIR/meta.json" --out "$WORK_DIR/lesson.json"
+     ```
+     - 기본적으로 `wrapup`과 퀴즈 균형(3–4문항, `comprehension`+`language`/`grammar`/`vocab`, `choice`+`short`)이 필수 실패 조건이며, 사용자가 퀴즈 생략을 요청한 경우에만 `--allow-no-quiz`를 붙인다.
+     - 서브에이전트 도구가 없는 환경에서는 같은 배치 구조로 순차 작성 → `validate` → `merge`로 폴백한다.
+     - 실패한 배치가 있으면 통과한 `b{i}_out.json`은 유지하고 실패한 배치만 다시 실행한다.
 3. **원본 PDF와 대조한다.**
    ```bash
    python3 "$SKILL_DIR/scripts/validate_content.py" "$WORK_DIR/lesson.json" --pdf "$INPUT_PDF"

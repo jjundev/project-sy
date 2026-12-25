@@ -242,6 +242,114 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mod.extract(p)
 
+    def _enriched_chapter(self, original):
+        ch = copy.deepcopy(original)
+        ch.update(title='제목', summary='요약입니다.')
+        for s in ch['sentences']:
+            s.update(
+                chunks=[{'word': s['en'], 'meaning': '직독직해 뜻', 'role': 'core'}],
+                note='- 주어와 동사를 확인해요.',
+                vocab=[{'term': 'learn', 'pos': 'v.', 'meaning': '배우다', 'detail': '학습한다는 뜻이에요.'}],
+            )
+        ch['wrapup'] = {
+            'layout': 'flow',
+            'takeaway': '핵심 요지예요.',
+            'nodes': [
+                {'range': '1번', 'label': '도입', 'title': '핵심', 'text': '내용 설명'},
+                {'range': '2번', 'label': '결론', 'title': '정리', 'text': '마무리 설명'},
+            ],
+            'concepts': [{'title': 'learn', 'body': '핵심 개념 설명'}],
+        }
+        ch['quizzes'] = [
+            {
+                'type': 'choice',
+                'category': 'comprehension',
+                'title': 'Q1. 요지',
+                'prompt': '이 글의 요지는?',
+                'choices': ['A 보기', 'B 보기', 'C 보기', 'D 보기'],
+                'answer': 'A',
+                'diagnostics': ['맞아요.', '아니에요.', '아니에요.', '아니에요.'],
+            },
+            {
+                'type': 'choice',
+                'category': 'vocab',
+                'title': 'Q2. 어휘',
+                'prompt': '알맞은 뜻은?',
+                'choices': ['배우다', '달리다', '먹다', '자다'],
+                'answer': 'A',
+                'diagnostics': ['맞아요.', '아니에요.', '아니에요.', '아니에요.'],
+            },
+            {
+                'type': 'short',
+                'category': 'language',
+                'title': 'Q3. 빈칸',
+                'prompt': 'We ____ together.',
+                'answers': ['learn'],
+                'explanation': '동사 learn이 들어가요.',
+            },
+        ]
+        return ch
+
+    def test_batch_tools_split_validate_merge(self):
+        bt = self.module('batch_tools')
+        vc = self.module('validate_content')
+        source = {
+            'schema_version': 1,
+            'source': {'filename': 'bulk.pdf', 'sha256': 'a' * 64, 'page_count': 2},
+            'chapters': [
+                {
+                    'id': f'p1-q{i}',
+                    'label': f'지문 {i}',
+                    'source': str(i),
+                    'sentences': [{'no': 1, 'en': 'We learn together.', 'ko': '우리는 함께 배운다.',
+                                   'pdf_page': 1, 'printed_page': str(i)}],
+                }
+                for i in range(1, 5)
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td) / 'batches'
+            manifest = bt.split_batches(source, bdir, batch_size=2, max_sentences=10)
+            self.assertEqual(len(manifest['batches']), 2)
+            for b in manifest['batches']:
+                originals = json.loads((bdir / b['source_file']).read_text(encoding='utf-8'))
+                enriched = [self._enriched_chapter(c) for c in originals]
+                (bdir / b['output_file']).write_text(json.dumps(enriched, ensure_ascii=False), encoding='utf-8')
+                bt.validate_batch(originals, enriched, strict_quiz=True)
+            merged = bt.merge_batches(source, bdir, sample_lesson()['meta'], strict_quiz=True)
+            counts = vc.validate(merged, source)
+            self.assertEqual(counts, {'passages': 4, 'sentences': 4})
+
+    def test_batch_tools_rejects_missing_batch_and_strict_quiz_gaps(self):
+        bt = self.module('batch_tools')
+        source = sample_source()
+        with tempfile.TemporaryDirectory() as td:
+            bdir = Path(td) / 'batches'
+            bt.split_batches(source, bdir, batch_size=1, max_sentences=10)
+            with self.assertRaises(ValueError):
+                bt.merge_batches(source, bdir, sample_lesson()['meta'])
+
+            orig = json.loads((bdir / 'b1_source.json').read_text(encoding='utf-8'))
+            # Missing wrapup/quizzes fails strict mode, passes relaxed mode.
+            bare = [self._enriched_chapter(orig[0])]
+            bare[0].pop('wrapup')
+            bare[0].pop('quizzes')
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, bare, strict_quiz=True)
+            bt.validate_batch(orig, bare, strict_quiz=False)
+
+            # Altered en fails always.
+            bad_en = [self._enriched_chapter(orig[0])]
+            bad_en[0]['sentences'][0]['en'] = 'We read together.'
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, bad_en, strict_quiz=False)
+
+            # Chunk mismatch fails always.
+            bad_chunk = [self._enriched_chapter(orig[0])]
+            bad_chunk[0]['sentences'][0]['chunks'][0]['word'] = 'We learn.'
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, bad_chunk, strict_quiz=False)
+
 
 if __name__ == '__main__':
     unittest.main()
