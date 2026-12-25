@@ -105,10 +105,35 @@ assert.doesNotMatch(wrapupHtml, /wrapupNextBtn/);
 const mcqHtml = vm.runInContext('quizView(pages[5])', ctx2);
 assert.match(mcqHtml, /내용 이해/);
 assert.match(mcqHtml, /quizPassageToggle/);
+assert.match(mcqHtml, /id="quizPassageToggle" aria-expanded="false"[^>]*>지문 보기<\/button>/);
+assert.match(mcqHtml, /id="quizPassageBox" hidden/);
+assert.doesNotMatch(mcqHtml, /class="quiz-ref-card"/);
 assert.match(mcqHtml, /<span class="quiz-choice-key">A<\/span><span class="quiz-choice-body"><span>함께<\/span>/);
 assert.match(mcqHtml, /<span class="quiz-choice-key">B<\/span><span class="quiz-choice-body"><span>혼자<\/span>/);
 assert.match(mcqHtml, /<span class="quiz-choice-key">C<\/span><span class="quiz-choice-body"><span>포기<\/span>/);
 assert.match(mcqHtml, /<span class="quiz-choice-key">D<\/span><span class="quiz-choice-body"><span>A cat sat<\/span>/);
+// Test single-sentence reference card below prompt & no card for multi-sentence
+const refLesson = JSON.parse(JSON.stringify(enriched));
+refLesson.chapters[0].quizzes[0] = {
+  type: 'choice', category: 'comprehension', title: 'Q1', prompt: '1문장의 (We learn)의 의미는?',
+  choices: ['우리는 배운다', '우리는 잔다'], answer: 'A'
+};
+const refCtx = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(refLesson)})}});
+vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), refCtx);
+const refHtml = vm.runInContext('quizView(pages[5])', refCtx);
+assert.match(refHtml, /<div class="quiz-ref-card"><span class="quiz-ref-num">01<\/span>/);
+assert.match(refHtml, /<mark class="quiz-ref-mark">We learn<\/mark>/);
+assert.ok(refHtml.indexOf('quiz-prompt') < refHtml.indexOf('quiz-ref-card'));
+assert.ok(refHtml.indexOf('quiz-ref-card') < refHtml.indexOf('quiz-choices'));
+const multiLesson = JSON.parse(JSON.stringify(enriched));
+multiLesson.chapters[0].quizzes[0] = {
+  type: 'choice', category: 'comprehension', title: 'Q1', prompt: '다음 중 다른 것은?',
+  choices: ['1문장의 We', '2문장의 word0'], answer: 'A'
+};
+const multiCtx = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(multiLesson)})}});
+vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), multiCtx);
+const multiHtml = vm.runInContext('quizView(pages[5])', multiCtx);
+assert.doesNotMatch(multiHtml, /class="quiz-ref-card"/);
 const shortHtml = vm.runInContext('quizView(pages[6])', ctx2);
 assert.match(shortHtml, /해석·문법·어휘/);
 assert.match(shortHtml, /quiz-blank/);

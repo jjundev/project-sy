@@ -398,6 +398,27 @@ class PipelineTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     vc.validate_illustration({'svg': bad_svg, 'alt': 'bad'}, 's.illustration')
 
+    def test_validate_quizzes_rejects_duplicate_prefix_and_bad_sentence_ref(self):
+        vc = self.module('validate_content')
+        base = {'type': 'choice', 'category': 'comprehension', 'prompt': '2번 문장의 의미는?',
+                'choices': ['하나', '둘'], 'answer': 'A', 'ref_sentences': [2]}
+        vc.validate_quizzes([base], 'ch.quizzes', sentence_count=3)
+        dup_prefix = dict(base, choices=['A. 하나', '둘'])
+        with self.assertRaises(ValueError):
+            vc.validate_quizzes([dup_prefix], 'ch.quizzes', sentence_count=3)
+        bad_prompt_ref = dict(base, prompt='9번 문장의 의미는?')
+        with self.assertRaises(ValueError):
+            vc.validate_quizzes([bad_prompt_ref], 'ch.quizzes', sentence_count=3)
+        bad_ref_field = dict(base, ref_sentences=[4])
+        with self.assertRaises(ValueError):
+            vc.validate_quizzes([bad_ref_field], 'ch.quizzes', sentence_count=3)
+        multi_ref = dict(base, prompt='1번 문장과 2번 문장의 관계는?', ref_sentences=None)
+        with self.assertRaises(ValueError):
+            vc.validate_quizzes([multi_ref], 'ch.quizzes', sentence_count=3)
+        multi_ref_field = dict(base, prompt='의미는?', ref_sentences=[1, 2])
+        with self.assertRaises(ValueError):
+            vc.validate_quizzes([multi_ref_field], 'ch.quizzes', sentence_count=3)
+
 
 if __name__ == '__main__':
     unittest.main()

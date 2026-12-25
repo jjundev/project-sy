@@ -143,7 +143,7 @@ def validate(lesson, source):
         if 'wrapup' in chapter and chapter['wrapup'] is not None:
             validate_wrapup(chapter['wrapup'], f'{where}.wrapup')
         if 'quizzes' in chapter and chapter['quizzes'] is not None:
-            validate_quizzes(chapter['quizzes'], f'{where}.quizzes')
+            validate_quizzes(chapter['quizzes'], f'{where}.quizzes', sentence_count=len(sentences))
     return {'passages': len(chapters), 'sentences': sum(len(c['sentences']) for c in chapters)}
 
 
@@ -173,9 +173,10 @@ def validate_wrapup(wrapup, where):
             text(c.get('body'), f'{where}.concepts[{i}].body')
 
 
-def validate_quizzes(quizzes, where):
+def validate_quizzes(quizzes, where, sentence_count=None):
     require(isinstance(quizzes, list) and 1 <= len(quizzes) <= 6, f'{where}: expected 1–6 quiz items')
     valid_letters = ('A', 'B', 'C', 'D', 'E')
+    sent_ref_re = re.compile(r'(\d+)\s*(?:번\s*)?문장')
     for i, q in enumerate(quizzes, 1):
         qw = f'{where}[{i}]'
         require(isinstance(q, dict), f'{qw}: expected object')
@@ -184,11 +185,24 @@ def validate_quizzes(quizzes, where):
         if 'category' in q and q['category'] is not None:
             require(q['category'] in ('comprehension', 'language', 'grammar', 'vocab'), f'{qw}.category invalid')
         text(q.get('prompt'), f'{qw}.prompt')
+        all_refs = set()
+        if 'ref_sentences' in q and q['ref_sentences'] is not None:
+            refs = q['ref_sentences']
+            require(isinstance(refs, list), f'{qw}.ref_sentences: expected list of ints')
+            for ri, n in enumerate(refs, 1):
+                require(type(n) is int and n >= 1, f'{qw}.ref_sentences[{ri}]: must be positive int')
+                if sentence_count is not None:
+                    require(n <= sentence_count, f'{qw}.ref_sentences[{ri}]: sentence {n} out of range (1..{sentence_count})')
+                all_refs.add(n)
+        ref_texts = [str(q.get('title') or ''), str(q.get('prompt') or '')]
         if qtype == 'choice':
             choices = q.get('choices')
             require(isinstance(choices, list) and 2 <= len(choices) <= 5, f'{qw}.choices: expected 2–5 options')
             for ci, ch in enumerate(choices, 1):
                 text(ch, f'{qw}.choices[{ci}]')
+                letter = valid_letters[ci - 1]
+                require(not re.match(rf'^\s*{letter}\s*[.):]\s+', ch, re.I), f'{qw}.choices[{ci}]: redundant leading prefix "{letter}."')
+                ref_texts.append(ch)
             answer = q.get('answer')
             require(answer in valid_letters[:len(choices)], f'{qw}.answer must be one of {valid_letters[:len(choices)]}')
             if 'diagnostics' in q and q['diagnostics'] is not None:
@@ -202,6 +216,12 @@ def validate_quizzes(quizzes, where):
             for ai, ans in enumerate(answers, 1):
                 text(ans, f'{qw}.answers[{ai}]')
             text(q.get('explanation'), f'{qw}.explanation')
+        for m in sent_ref_re.finditer('\n'.join(ref_texts)):
+            n = int(m.group(1))
+            if sentence_count is not None:
+                require(1 <= n <= sentence_count, f'{qw}: referenced sentence {n} out of range (1..{sentence_count})')
+            all_refs.add(n)
+        require(len(all_refs) <= 1, f'{qw}: references multiple sentences {sorted(all_refs)}; use at most 1 sentence')
 
 
 def main():

@@ -596,19 +596,62 @@ p{word-break:keep-all;overflow-wrap:anywhere}
 .quiz-passage{
   background:var(--surface);
   border-radius:var(--radius-lg);
-  padding:18px 20px;
+  padding:16px 18px;
   margin-bottom:24px;
   display:flex;
   flex-direction:column;
+  gap:8px;
+}
+.quiz-ref-card{
+  display:flex;
+  align-items:flex-start;
   gap:10px;
+  background:var(--surface);
+  border:1px solid var(--divider);
+  border-left:3px solid var(--accent);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  margin:-8px 0 22px;
+  font-family:var(--font-en);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--fg);
+  overflow-wrap:anywhere;
+}
+.quiz-ref-num{
+  flex:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:2px 7px;
+  border-radius:6px;
+  margin-top:3px;
+  font-variant-numeric:tabular-nums;
 }
 .quiz-passage-line{
   display:flex;
   gap:10px;
+  padding:4px 8px;
+  border-radius:8px;
+  border-left:3px solid transparent;
   font-family:var(--font-en);
   font-size:15px;
   line-height:1.6;
   color:var(--fg-secondary);
+}
+.quiz-passage-line.is-ref{
+  background:var(--accent-soft);
+  border-left-color:var(--accent);
+  color:var(--fg);
+}
+.quiz-ref-mark{
+  background:var(--accent-soft);
+  color:var(--fg);
+  border-bottom:2px solid var(--accent);
+  border-radius:3px;
+  padding:0 2px;
+  font-weight:700;
 }
 .quiz-passage-num{
   flex:none;
@@ -618,6 +661,7 @@ p{word-break:keep-all;overflow-wrap:anywhere}
   padding-top:3px;
   font-variant-numeric:tabular-nums;
 }
+.quiz-passage-line.is-ref .quiz-passage-num{color:var(--accent)}
 .quiz-title{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .quiz-prompt{
   font-size:clamp(20px,2vw,24px);
@@ -1072,6 +1116,51 @@ function formatPrompt(text){
 function stripChoicePrefix(text,id){
   return String(text||'').replace(new RegExp(`^\\s*${id}\\s*[.):]\\s+`,'i'),'');
 }
+function extractQuizRefs(q,maxNo){
+  const refs=new Set();
+  if(Array.isArray(q.ref_sentences)){
+    q.ref_sentences.forEach(n=>{if(Number.isInteger(n)&&n>=1&&n<=maxNo)refs.add(n);});
+  }
+  const texts=[q.title||'',q.prompt||'',...(Array.isArray(q.choices)?q.choices:[])];
+  const joined=texts.join('\n');
+  if(refs.size===0){
+    const re=/(\d+)\s*(?:번\s*)?문장/g;
+    let m;
+    while((m=re.exec(joined))!==null){
+      const n=Number(m[1]);
+      if(n>=1&&n<=maxNo)refs.add(n);
+    }
+  }
+  const quotes=[];
+  const seen=new Set();
+  const addQuote=raw=>{
+    const s=String(raw||'').trim();
+    if(s.length<2||s.length>80)return;
+    if(!/[A-Za-z]/.test(s))return;
+    const key=s.toLowerCase();
+    if(!seen.has(key)){seen.add(key);quotes.push(s);}
+  };
+  let qm;
+  const parenRe=/\(([^()]{2,80})\)/g;
+  while((qm=parenRe.exec(joined))!==null)addQuote(qm[1]);
+  const tickRe=/`([^`]{2,80})`/g;
+  while((qm=tickRe.exec(joined))!==null)addQuote(qm[1]);
+  const sqRe=/['‘]([^'’]{2,80})['’]/g;
+  while((qm=sqRe.exec(joined))!==null)addQuote(qm[1]);
+  quotes.sort((a,b)=>b.length-a.length);
+  return {refs,quotes};
+}
+function highlightPassageLine(en,quotes){
+  const safe=escape(en);
+  if(!quotes||!quotes.length)return safe;
+  for(const raw of quotes){
+    const target=escape(raw);
+    const escRe=target.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re=new RegExp(`(^|[^A-Za-z])(${escRe})(?=$|[^A-Za-z])`,'i');
+    if(re.test(safe))return safe.replace(re,'$1<mark class="quiz-ref-mark">$2</mark>');
+  }
+  return safe;
+}
 function getWrapupNodes(w){
   if(Array.isArray(w.nodes)&&w.nodes.length)return w.nodes;
   if(Array.isArray(w.flow)&&w.flow.length)return w.flow.map(f=>({range:f.range||'',label:'',title:'',text:f.text||''}));
@@ -1114,7 +1203,15 @@ function quizView(p){
   const qType=q.type==='short'?'short':'choice';
   const catLabel=q.category?(QUIZ_CAT_LABELS[q.category]||q.category):'';
   const catHtml=catLabel?`<span class="quiz-cat" data-cat="${escape(q.category)}">${escape(catLabel)}</span>`:'';
-  const passageLines=c.sentences.map(s=>`<div class="quiz-passage-line"><span class="quiz-passage-num">${String(s.no).padStart(2,'0')}</span><span lang="en">${escape(s.en)}</span></div>`).join('');
+  const {refs,quotes}=extractQuizRefs(q,c.sentences.length);
+  const refOnly=refs.size===1?[...refs][0]:null;
+  const refSentence=refOnly!==null?c.sentences.find(s=>s.no===refOnly):null;
+  const refCardHtml=refSentence?`<div class="quiz-ref-card"><span class="quiz-ref-num">${String(refSentence.no).padStart(2,'0')}</span><span lang="en">${highlightPassageLine(refSentence.en,quotes)}</span></div>`:'';
+  const passageLines=c.sentences.map(s=>{
+    const isRef=refs.has(s.no);
+    const lineHtml=isRef?highlightPassageLine(s.en,quotes):escape(s.en);
+    return `<div class="quiz-passage-line${isRef?' is-ref':''}"><span class="quiz-passage-num">${String(s.no).padStart(2,'0')}</span><span lang="en">${lineHtml}</span></div>`;
+  }).join('');
   let bodyHtml='';
   if(qType==='short'){
     const placeholder=q.placeholder||'정답을 입력하세요';
@@ -1146,6 +1243,7 @@ function quizView(p){
     <div class="quiz-passage" id="quizPassageBox" hidden>${passageLines}</div>
     ${q.title?`<p class="quiz-title">${escape(q.title)}</p>`:''}
     <h1 class="quiz-prompt">${formatPrompt(q.prompt)}</h1>
+    ${refCardHtml}
     ${bodyHtml}
     <div class="quiz-summary" id="quizSummary" hidden></div>
   </section>`;
@@ -1490,6 +1588,7 @@ function bindQuiz(p){
     passageBox.hidden=!open;
     passageToggle.setAttribute('aria-expanded',String(open));
     passageToggle.classList.toggle('active-toggle',open);
+    passageToggle.textContent=open?'지문 숨기기':'지문 보기';
   });
 
   function paintSummary(){
