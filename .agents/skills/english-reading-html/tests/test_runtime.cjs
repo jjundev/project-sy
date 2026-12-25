@@ -32,7 +32,18 @@ for (const index of [2, 3]) {
 }
 const firstLesson = vm.runInContext('lesson(pages[2])', context);
 assert.match(firstLesson, /data-role="core"/);
+assert.match(firstLesson, /data-show-svoc="false"/);
+assert.match(firstLesson, /data-raw-mode="false"/);
 assert.doesNotMatch(firstLesson, /뜻 보기/);
+assert.match(source, /id="svocToggle"/);
+// Test word-level SVOC spans rendering
+const svocLesson = JSON.parse(JSON.stringify(lesson));
+svocLesson.chapters[0].sentences[0].chunks[0].spans = [{text: 'We', svoc: 's'}, {text: 'learn', svoc: 'v'}];
+const svocCtx = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(svocLesson)})}});
+vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), svocCtx);
+const svocMarkup = vm.runInContext('lesson(pages[2])', svocCtx);
+assert.match(svocMarkup, /class="svoc-span" data-svoc="s">We</);
+assert.match(svocMarkup, /class="svoc-span" data-svoc="v">learn</);
 const firstPanel = vm.runInContext('renderRightPanel(pages[2])', context);
 assert.match(firstPanel, /vocab-pos/);
 assert.match(firstPanel, /adv\./);

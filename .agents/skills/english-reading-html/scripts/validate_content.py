@@ -64,6 +64,15 @@ def validate(lesson, source):
                 text(chunk.get('meaning'), f'{where_s}.chunk.meaning')
                 if 'role' in chunk and chunk['role'] is not None:
                     require(chunk['role'] in ('core', 'mod', 'conn'), f'{where_s}.chunk.role must be core, mod, or conn')
+                if 'spans' in chunk and chunk['spans'] is not None:
+                    spans = chunk['spans']
+                    require(isinstance(spans, list) and len(spans) > 0, f'{where_s}.chunk.spans must be non-empty list')
+                    for sp in spans:
+                        require(isinstance(sp, dict), f'{where_s}.chunk.span must be object')
+                        text(sp.get('text'), f'{where_s}.chunk.span.text')
+                        if 'svoc' in sp and sp['svoc'] is not None:
+                            require(sp['svoc'] in ('s', 'v', 'o', 'c'), f'{where_s}.chunk.span.svoc must be s, v, o, or c')
+                    require(normalized(' '.join(sp['text'] for sp in spans)) == normalized(chunk['word']), f'{where_s}.chunk.spans do not reconstruct chunk word')
             require(normalized(' '.join(c['word'] for c in chunks)) == normalized(sentence['en']), f'{where_s}: chunks do not reconstruct source')
             vocab = sentence.get('vocab')
             require(isinstance(vocab, list) and 1 <= len(vocab) <= 3, f'{where_s}: supply 1–3 relevant vocabulary entries')
