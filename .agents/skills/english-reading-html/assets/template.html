@@ -439,6 +439,34 @@ p{word-break:keep-all;overflow-wrap:anywhere}
   color:var(--fg);
 }
 
+/* Scene Illustration */
+.scene-figure{
+  margin:24px 0 0;
+  background:var(--surface);
+  border:1px solid var(--divider);
+  border-radius:var(--radius-lg);
+  padding:14px 16px 12px;
+}
+.scene-svg-wrap{
+  width:100%;
+  line-height:0;
+}
+.scene-svg-wrap svg{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:180px;
+}
+.scene-caption{
+  margin-top:8px;
+  font-size:12.5px;
+  font-weight:500;
+  line-height:1.45;
+  color:var(--muted);
+  text-align:center;
+  word-break:keep-all;
+}
+
 /* Wrapup Diagram Screen */
 .wrapup-stage{max-width:860px;margin:0 auto}
 .wrapup-eyebrow{font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:10px}
@@ -1156,6 +1184,17 @@ function renderChunkWord(t){
   return escape(t.word);
 }
 
+function renderSceneIllustration(s,c){
+  const ill=s&&s.illustration;
+  if(!ill||typeof ill.svg!=='string'||!ill.svg.trim())return '';
+  const alt=String(ill.alt||ill.caption||c?.title||'문장 장면 그림');
+  const caption=typeof ill.caption==='string'&&ill.caption.trim()?`<figcaption class="scene-caption">${escape(ill.caption.trim())}</figcaption>`:'';
+  return `<figure class="scene-figure">
+    <div class="scene-svg-wrap" role="img" aria-label="${escape(alt)}">${ill.svg.trim()}</div>
+    ${caption}
+  </figure>`;
+}
+
 function lesson(p){
   const c=chapters[p.ci],s=c.sentences[p.si];
   const isRaw=typeof rawMode==='boolean'?rawMode:false;
@@ -1179,6 +1218,7 @@ function lesson(p){
     <div class="whole-translation" id="wholeTranslation" aria-live="polite" hidden>
       <p>${escape(s.ko)}</p>
     </div>
+    ${renderSceneIllustration(s,c)}
   </section>`;
 }
 

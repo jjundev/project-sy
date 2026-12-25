@@ -44,6 +44,22 @@ vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), s
 const svocMarkup = vm.runInContext('lesson(pages[2])', svocCtx);
 assert.match(svocMarkup, /class="svoc-span" data-svoc="s">We</);
 assert.match(svocMarkup, /class="svoc-span" data-svoc="v">learn</);
+assert.doesNotMatch(svocMarkup, /scene-figure/);
+// Test scene illustration rendering
+const illLesson = JSON.parse(JSON.stringify(lesson));
+illLesson.chapters[0].visual_context = {motif: '함께 공부하는 책상', anchor_elements: ['책상', '책']};
+illLesson.chapters[0].sentences[0].illustration = {
+  svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><rect x="20" y="20" width="600" height="120" rx="16" fill="var(--pill)"/></svg>',
+  alt: '책상 위에서 함께 배우는 장면',
+  caption: '함께 배우기 시작해요.'
+};
+const illCtx = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(illLesson)})}});
+vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), illCtx);
+const illMarkup = vm.runInContext('lesson(pages[2])', illCtx);
+assert.match(illMarkup, /class="scene-figure"/);
+assert.match(illMarkup, /role="img" aria-label="책상 위에서 함께 배우는 장면"/);
+assert.match(illMarkup, /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 640 160">/);
+assert.match(illMarkup, /class="scene-caption">함께 배우기 시작해요\.</);
 const firstPanel = vm.runInContext('renderRightPanel(pages[2])', context);
 assert.match(firstPanel, /vocab-pos/);
 assert.match(firstPanel, /adv\./);

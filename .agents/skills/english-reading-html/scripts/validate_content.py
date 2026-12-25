@@ -3,8 +3,62 @@
 import argparse
 import json
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from extract_pdf import extract, normalized
+
+ALLOWED_SVG_TAGS = {
+    'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline',
+    'polygon', 'text', 'tspan', 'defs', 'linearGradient', 'radialGradient',
+    'stop', 'marker', 'title', 'desc',
+}
+MAX_SVG_BYTES = 12 * 1024
+
+
+def _local_tag(tag):
+    if '}' in tag:
+        return tag.split('}', 1)[1]
+    return tag
+
+
+def validate_visual_context(vc, where):
+    if isinstance(vc, str):
+        text(vc, where)
+        return
+    require(isinstance(vc, dict), f'{where}: expected object or string')
+    text(vc.get('motif'), f'{where}.motif')
+    anchors = vc.get('anchor_elements')
+    require(isinstance(anchors, list) and len(anchors) >= 1, f'{where}.anchor_elements: expected non-empty list')
+    for i, item in enumerate(anchors, 1):
+        text(item, f'{where}.anchor_elements[{i}]')
+
+
+def validate_illustration(ill, where):
+    require(isinstance(ill, dict), f'{where}: expected object')
+    svg = ill.get('svg')
+    text(svg, f'{where}.svg')
+    require(len(svg.encode('utf-8')) <= MAX_SVG_BYTES, f'{where}.svg: exceeds {MAX_SVG_BYTES} bytes')
+    text(ill.get('alt'), f'{where}.alt')
+    if 'caption' in ill and ill['caption'] is not None:
+        text(ill.get('caption'), f'{where}.caption')
+    try:
+        root = ET.fromstring(svg.strip())
+    except ET.ParseError as exc:
+        raise ValueError(f'{where}.svg: invalid XML ({exc})') from exc
+    require(_local_tag(root.tag) == 'svg', f'{where}.svg: root element must be <svg>')
+    require(bool(root.attrib.get('viewBox', '').strip()), f'{where}.svg: viewBox attribute required')
+    for elem in root.iter():
+        tag = _local_tag(elem.tag)
+        require(tag in ALLOWED_SVG_TAGS, f'{where}.svg: disallowed tag <{tag}>')
+        for attr, val in elem.attrib.items():
+            attr_name = _local_tag(attr).lower()
+            val_str = str(val).strip()
+            require(not attr_name.startswith('on'), f'{where}.svg: disallowed event attribute {attr_name}')
+            require('javascript:' not in val_str.lower(), f'{where}.svg: disallowed javascript: URL')
+            if attr_name == 'href':
+                require(val_str.startswith('#'), f'{where}.svg: external href disallowed ({val_str})')
+            if attr_name == 'style' and re.search(r'url\s*\(\s*[\'"]?(?!#)', val_str, re.I):
+                raise ValueError(f'{where}.svg: external style url() disallowed')
 
 
 def require(condition, message):
@@ -82,6 +136,10 @@ def validate(lesson, source):
                     text(entry.get(field), f'{where_s}.vocab.{field}')
                 if 'pos' in entry and entry['pos'] is not None:
                     text(entry.get('pos'), f'{where_s}.vocab.pos')
+            if 'illustration' in sentence and sentence['illustration'] is not None:
+                validate_illustration(sentence['illustration'], f'{where_s}.illustration')
+        if 'visual_context' in chapter and chapter['visual_context'] is not None:
+            validate_visual_context(chapter['visual_context'], f'{where}.visual_context')
         if 'wrapup' in chapter and chapter['wrapup'] is not None:
             validate_wrapup(chapter['wrapup'], f'{where}.wrapup')
         if 'quizzes' in chapter and chapter['quizzes'] is not None:

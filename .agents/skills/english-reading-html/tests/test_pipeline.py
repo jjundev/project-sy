@@ -350,6 +350,23 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bt.validate_batch(orig, bad_chunk, strict_quiz=False)
 
+    def test_validate_illustration_accepts_safe_svg_and_rejects_unsafe(self):
+        vc = self.module('validate_content')
+        valid_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><rect x="10" y="10" width="80" height="40" fill="var(--accent)"/><circle cx="150" cy="30" r="12" fill="var(--role-s)"/></svg>'
+        vc.validate_visual_context({'motif': '교실 칠판', 'anchor_elements': ['칠판', '책상']}, 'ch.visual_context')
+        vc.validate_illustration({'svg': valid_svg, 'alt': '칠판과 책상', 'caption': '교실 장면'}, 's.illustration')
+        bad_cases = [
+            ('<svg viewBox="0 0 640 160"><script>alert(1)</script></svg>', 'script tag'),
+            ('<svg viewBox="0 0 640 160"><rect onclick="alert(1)" width="10" height="10"/></svg>', 'event attr'),
+            ('<svg viewBox="0 0 640 160"><foreignObject width="10" height="10"/></svg>', 'foreignObject'),
+            ('<svg width="640" height="160"><rect width="10" height="10"/></svg>', 'missing viewBox'),
+            ('<svg viewBox="0 0 640 160"><use href="https://evil.example/x.svg#a"/></svg>', 'disallowed tag/href'),
+        ]
+        for bad_svg, label in bad_cases:
+            with self.subTest(label=label):
+                with self.assertRaises(ValueError):
+                    vc.validate_illustration({'svg': bad_svg, 'alt': 'bad'}, 's.illustration')
+
 
 if __name__ == '__main__':
     unittest.main()
