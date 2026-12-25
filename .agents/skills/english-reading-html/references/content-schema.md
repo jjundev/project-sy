@@ -26,15 +26,32 @@
       "pdf_page": 1,
       "printed_page": "",
       "chunks": [
-        {"word": "We learn", "meaning": "우리는 배운다", "role": "core"},
+        {
+          "word": "We learn",
+          "meaning": "우리는 배운다",
+          "role": "core",
+          "spans": [
+            {"text": "We", "svoc": "s"},
+            {"text": "learn", "svoc": "v"}
+          ]
+        },
         {"word": "together", "meaning": "함께", "role": "mod"},
         {"word": "in class.", "meaning": "수업에서", "role": "mod"}
       ],
       "vocab": [
         {"term": "together", "pos": "adv.", "meaning": "함께", "detail": "여럿이 같이 행동한다는 뜻의 부사예요."}
       ],
-      "note": "- We learn이 문장의 핵심 뼈대(주어+동사)예요.\n- together와 in class는 어떻게·어디서 배우는지 덧붙이는 수식어예요."
+      "note": "- We learn이 문장의 핵심 뼈대(주어+동사)예요.\n- together와 in class는 어떻게·어디서 배우는지 덧붙이는 수식어예요.",
+      "illustration": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 160\"><rect x=\"24\" y=\"16\" width=\"592\" height=\"128\" rx=\"16\" fill=\"var(--pill)\"/></svg>",
+        "alt": "교실 책상에서 함께 배우는 장면",
+        "caption": "함께 배우기 시작해요."
+      }
     }],
+    "visual_context": {
+      "motif": "교실 책상과 학습 카드",
+      "anchor_elements": ["책상", "학습 카드", "연결 화살표"]
+    },
     "wrapup": {
       "layout": "flow",
       "takeaway": "함께 배우면 혼자보다 더 깊이 이해하고 성장할 수 있어요.",
@@ -90,6 +107,16 @@
     - `"mod"`: 전치사구·부사구·분사구·관계절 등 수식어
     - `"conn"`: 접속사·연결부사·전환어
   - 생략해도 기존 스키마와 완전히 호환된다.
+- **단어 단위 SVOC 밑줄 `chunks[].spans` (선택 필드, 상단 `성분(S)` 버튼용)**:
+  - 기본 보기에서는 `/` 구분선만 보이고 밑줄은 숨겨진다. 사용자가 상단 `성분`(`S`)을 켜면 `svoc`가 지정된 단어에만 4색 밑줄이 표시된다.
+  - 형식: `[{"text": "...", "svoc": "s" | "v" | "o" | "c"}]` (`svoc` 생략 시 밑줄 없음).
+  - `spans[].text`를 공백으로 이어 붙이면 해당 `chunk.word`와(공백 정규화 기준) 정확히 일치해야 한다.
+  - `spans`가 없는 기존 JSON은 레거시 `role="core"` 폴백으로 호환된다.
+- **지문 시각 맥락 `visual_context` & 문장별 인라인 SVG `illustration` (새 생성 시 기본 포함, 기존 JSON 하위 호환)**:
+  - 세부 스타일·허용 태그·CSS 변수·맥락 유지 패턴은 [svg-guidelines.md](svg-guidelines.md)를 따른다.
+  - `chapter.visual_context`: `{"motif": "공유 배경/주제", "anchor_elements": ["고정 요소1", "고정 요소2"]}` (문자열도 허용).
+  - `sentence.illustration`: `{"svg": "<svg ... viewBox=\"0 0 640 160\">...</svg>", "alt": "스크린 리더용 설명", "caption": "선택 요약"}`.
+  - 보안 검증: 허용 태그 화이트리스트, `viewBox` 필수, `12 KB` 이하, `<script>`·`on*`·`foreignObject`·`javascript:`·외부 `href`/`url()` 차단.
 - **어휘 `vocab` (문장당 1~3개)**:
   - `term`, `meaning`, `detail`은 필수이며, `pos`(선택 필드: `"n."`, `"v."`, `"adj."`, `"adv."`, `"phr."` 등)를 함께 적어 품사를 바로 파악하게 한다.
   - `meaning`은 이 문장에서 쓰인 문맥 뜻으로 적고, `detail`은 뉘앙스·자주 쓰이는 짝(연어)·주의할 점을 1문장으로 간결하게 설명한다.

@@ -6,7 +6,14 @@ import re
 from pathlib import Path
 
 from extract_pdf import normalized
-from validate_content import require, text, validate_quizzes, validate_wrapup
+from validate_content import (
+    require,
+    text,
+    validate_illustration,
+    validate_quizzes,
+    validate_visual_context,
+    validate_wrapup,
+)
 
 BATCH_SRC_RE = re.compile(r'^b(\d+)_source\.json$')
 
@@ -58,7 +65,7 @@ def split_batches(source_data, out_dir, batch_size=6, max_sentences=70):
     return manifest
 
 
-def validate_batch(originals, chapters, strict_quiz=True):
+def validate_batch(originals, chapters, strict_quiz=True, strict_svg=True):
     require(isinstance(originals, list) and len(originals) > 0, 'Batch source must be a non-empty list')
     require(isinstance(chapters, list) and len(chapters) == len(originals),
             f'Passage count mismatch: expected {len(originals)}, got {len(chapters) if isinstance(chapters, list) else type(chapters).__name__}')
@@ -89,6 +96,16 @@ def validate_batch(originals, chapters, strict_quiz=True):
                 text(ch.get('meaning'), f'{ws}.chunk.meaning')
                 if 'role' in ch and ch['role'] is not None:
                     require(ch['role'] in ('core', 'mod', 'conn'), f'{ws}.chunk.role must be core, mod, or conn')
+                if 'spans' in ch and ch['spans'] is not None:
+                    spans = ch['spans']
+                    require(isinstance(spans, list) and len(spans) > 0, f'{ws}.chunk.spans must be non-empty list')
+                    for sp in spans:
+                        require(isinstance(sp, dict), f'{ws}.chunk.span must be object')
+                        text(sp.get('text'), f'{ws}.chunk.span.text')
+                        if 'svoc' in sp and sp['svoc'] is not None:
+                            require(sp['svoc'] in ('s', 'v', 'o', 'c'), f'{ws}.chunk.span.svoc must be s, v, o, or c')
+                    require(normalized(' '.join(sp['text'] for sp in spans)) == normalized(ch['word']),
+                            f'{ws}.chunk.spans do not reconstruct chunk word')
             rebuilt = normalized(' '.join(c['word'] for c in chunks))
             target = normalized(s['en'])
             require(rebuilt == target, f'{ws}: chunks do not reconstruct source')
@@ -100,6 +117,17 @@ def validate_batch(originals, chapters, strict_quiz=True):
                     text(entry.get(field), f'{ws}.vocab.{field}')
                 if 'pos' in entry and entry['pos'] is not None:
                     text(entry.get('pos'), f'{ws}.vocab.pos')
+            if strict_svg:
+                require('illustration' in s and s['illustration'] is not None, f'{ws}.illustration required')
+                validate_illustration(s['illustration'], f'{ws}.illustration')
+            elif 'illustration' in s and s['illustration'] is not None:
+                validate_illustration(s['illustration'], f'{ws}.illustration')
+        if strict_svg:
+            require('visual_context' in chapter and chapter['visual_context'] is not None,
+                    f'{where}.visual_context required')
+            validate_visual_context(chapter['visual_context'], f'{where}.visual_context')
+        elif 'visual_context' in chapter and chapter['visual_context'] is not None:
+            validate_visual_context(chapter['visual_context'], f'{where}.visual_context')
         if strict_quiz:
             validate_wrapup(chapter.get('wrapup'), f'{where}.wrapup')
             quizzes = chapter.get('quizzes')
@@ -119,7 +147,7 @@ def validate_batch(originals, chapters, strict_quiz=True):
     return {'passages': len(chapters), 'sentences': sum(len(c['sentences']) for c in chapters)}
 
 
-def merge_batches(source_data, batches_dir, meta, strict_quiz=True):
+def merge_batches(source_data, batches_dir, meta, strict_quiz=True, strict_svg=True):
     require(isinstance(source_data, dict) and source_data.get('schema_version') == 1, 'Invalid source JSON')
     require(isinstance(meta, dict), 'meta must be a JSON object')
     for key in ('title', 'course', 'scope', 'source_title', 'recap_expression'):
@@ -140,7 +168,7 @@ def merge_batches(source_data, batches_dir, meta, strict_quiz=True):
         require(out_path.exists(), f'Missing batch output: {out_path.name}')
         originals = json.loads(src_path.read_text(encoding='utf-8'))
         chapters = json.loads(out_path.read_text(encoding='utf-8'))
-        validate_batch(originals, chapters, strict_quiz=strict_quiz)
+        validate_batch(originals, chapters, strict_quiz=strict_quiz, strict_svg=strict_svg)
         for ch in chapters:
             require(ch['id'] not in seen_ids, f'Duplicate passage ID across batches: {ch["id"]}')
             seen_ids.add(ch['id'])
@@ -169,7 +197,12 @@ def _cmd_split(args):
 def _cmd_validate(args):
     originals = json.loads(args.batch_source.read_text(encoding='utf-8'))
     chapters = json.loads(args.batch_out.read_text(encoding='utf-8'))
-    counts = validate_batch(originals, chapters, strict_quiz=not args.allow_no_quiz)
+    counts = validate_batch(
+        originals,
+        chapters,
+        strict_quiz=not args.allow_no_quiz,
+        strict_svg=not args.allow_no_svg,
+    )
     print(f"OK: {args.batch_out.name} ({counts['passages']} passages, {counts['sentences']} sentences)")
 
 
@@ -180,7 +213,13 @@ def _cmd_merge(args):
     require(not out.exists() or args.force, 'Output exists; choose another name or pass --force intentionally')
     source_data = json.loads(args.source.read_text(encoding='utf-8'))
     meta = json.loads(args.meta.read_text(encoding='utf-8'))
-    lesson = merge_batches(source_data, args.batches_dir, meta, strict_quiz=not args.allow_no_quiz)
+    lesson = merge_batches(
+        source_data,
+        args.batches_dir,
+        meta,
+        strict_quiz=not args.allow_no_quiz,
+        strict_svg=not args.allow_no_svg,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(lesson, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f"Merged {len(lesson['chapters'])} passages / {sum(len(c['sentences']) for c in lesson['chapters'])} sentences → {args.out}")
@@ -201,6 +240,7 @@ def main():
     p_val.add_argument('batch_source', type=Path)
     p_val.add_argument('batch_out', type=Path)
     p_val.add_argument('--allow-no-quiz', action='store_true', help='Relax required wrapup/quiz mix checks')
+    p_val.add_argument('--allow-no-svg', action='store_true', help='Relax required visual_context/illustration SVG checks')
     p_val.set_defaults(func=_cmd_validate)
 
     p_merge = sub.add_parser('merge', help='Merge validated batch JSONs into lesson.json')
@@ -209,6 +249,7 @@ def main():
     p_merge.add_argument('--meta', required=True, type=Path)
     p_merge.add_argument('--out', required=True, type=Path)
     p_merge.add_argument('--allow-no-quiz', action='store_true', help='Relax required wrapup/quiz mix checks')
+    p_merge.add_argument('--allow-no-svg', action='store_true', help='Relax required visual_context/illustration SVG checks')
     p_merge.add_argument('--force', action='store_true', help='Replace an existing output lesson.json')
     p_merge.set_defaults(func=_cmd_merge)
 

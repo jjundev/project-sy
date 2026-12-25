@@ -244,12 +244,21 @@ class PipelineTests(unittest.TestCase):
 
     def _enriched_chapter(self, original):
         ch = copy.deepcopy(original)
-        ch.update(title='제목', summary='요약입니다.')
+        ch.update(
+            title='제목',
+            summary='요약입니다.',
+            visual_context={'motif': '학습 카드', 'anchor_elements': ['카드', '화살표']},
+        )
         for s in ch['sentences']:
             s.update(
                 chunks=[{'word': s['en'], 'meaning': '직독직해 뜻', 'role': 'core'}],
                 note='- 주어와 동사를 확인해요.',
                 vocab=[{'term': 'learn', 'pos': 'v.', 'meaning': '배우다', 'detail': '학습한다는 뜻이에요.'}],
+                illustration={
+                    'svg': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><rect x="20" y="20" width="120" height="80" rx="12" fill="var(--pill)"/></svg>',
+                    'alt': '학습 카드 장면',
+                    'caption': '핵심 내용을 봐요.',
+                },
             )
         ch['wrapup'] = {
             'layout': 'flow',
@@ -349,6 +358,28 @@ class PipelineTests(unittest.TestCase):
             bad_chunk[0]['sentences'][0]['chunks'][0]['word'] = 'We learn.'
             with self.assertRaises(ValueError):
                 bt.validate_batch(orig, bad_chunk, strict_quiz=False)
+
+            # Missing SVG fails strict_svg=True, passes strict_svg=False.
+            no_svg = [self._enriched_chapter(orig[0])]
+            no_svg[0].pop('visual_context')
+            no_svg[0]['sentences'][0].pop('illustration')
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, no_svg, strict_quiz=False, strict_svg=True)
+            bt.validate_batch(orig, no_svg, strict_quiz=False, strict_svg=False)
+
+            # Unsafe SVG fails even when strict_svg=False.
+            unsafe_svg = [self._enriched_chapter(orig[0])]
+            unsafe_svg[0]['sentences'][0]['illustration']['svg'] = (
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><script>alert(1)</script></svg>'
+            )
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, unsafe_svg, strict_quiz=False, strict_svg=False)
+
+            # Mismatched SVOC spans fail batch validation.
+            bad_spans = [self._enriched_chapter(orig[0])]
+            bad_spans[0]['sentences'][0]['chunks'][0]['spans'] = [{'text': 'Wrong', 'svoc': 's'}]
+            with self.assertRaises(ValueError):
+                bt.validate_batch(orig, bad_spans, strict_quiz=False, strict_svg=False)
 
     def test_validate_illustration_accepts_safe_svg_and_rejects_unsafe(self):
         vc = self.module('validate_content')
