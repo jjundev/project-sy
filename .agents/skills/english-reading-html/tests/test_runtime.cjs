@@ -89,7 +89,7 @@ enriched.chapters[0].wrapup = {
   concepts: [{title: 'together', body: '함께라는 뜻이에요.'}]
 };
 enriched.chapters[0].quizzes = [
-  {type: 'choice', category: 'comprehension', title: 'Q1', prompt: '핵심은?', choices: ['함께', '혼자', '포기', '암기'], answer: 'A', diagnostics: ['정답', 'X', 'X', 'X']},
+  {type: 'choice', category: 'comprehension', title: 'Q1', prompt: '핵심은?', choices: ['A. 함께', 'B) 혼자', 'C: 포기', 'A cat sat'], answer: 'A', diagnostics: ['정답', 'X', 'X', 'X']},
   {type: 'short', category: 'language', title: 'Q2', prompt: 'We learn ____.', answers: ['together', '함께'], hint: 't로 시작', explanation: 'together가 맞아요.'}
 ];
 const ctx2 = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(enriched)})}});
@@ -105,6 +105,10 @@ assert.doesNotMatch(wrapupHtml, /wrapupNextBtn/);
 const mcqHtml = vm.runInContext('quizView(pages[5])', ctx2);
 assert.match(mcqHtml, /내용 이해/);
 assert.match(mcqHtml, /quizPassageToggle/);
+assert.match(mcqHtml, /<span class="quiz-choice-key">A<\/span><span class="quiz-choice-body"><span>함께<\/span>/);
+assert.match(mcqHtml, /<span class="quiz-choice-key">B<\/span><span class="quiz-choice-body"><span>혼자<\/span>/);
+assert.match(mcqHtml, /<span class="quiz-choice-key">C<\/span><span class="quiz-choice-body"><span>포기<\/span>/);
+assert.match(mcqHtml, /<span class="quiz-choice-key">D<\/span><span class="quiz-choice-body"><span>A cat sat<\/span>/);
 const shortHtml = vm.runInContext('quizView(pages[6])', ctx2);
 assert.match(shortHtml, /해석·문법·어휘/);
 assert.match(shortHtml, /quiz-blank/);

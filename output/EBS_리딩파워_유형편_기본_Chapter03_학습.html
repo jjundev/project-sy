@@ -1069,6 +1069,9 @@ function isShortCorrect(input,answers){
 function formatPrompt(text){
   return escape(text).replace(/_{3,}/g,'<span class="quiz-blank" aria-label="빈칸">&nbsp;</span>');
 }
+function stripChoicePrefix(text,id){
+  return String(text||'').replace(new RegExp(`^\\s*${id}\\s*[.):]\\s+`,'i'),'');
+}
 function getWrapupNodes(w){
   if(Array.isArray(w.nodes)&&w.nodes.length)return w.nodes;
   if(Array.isArray(w.flow)&&w.flow.length)return w.flow.map(f=>({range:f.range||'',label:'',title:'',text:f.text||''}));
@@ -1128,7 +1131,8 @@ function quizView(p){
     const choicesHtml=(q.choices||[]).map((ch,idx)=>{
       const id=QUIZ_LETTERS[idx];
       const diag=(Array.isArray(q.diagnostics)&&q.diagnostics[idx])?q.diagnostics[idx]:(idx===QUIZ_LETTERS.indexOf(q.answer)?(q.explanation||''):'');
-      return `<li><button type="button" class="quiz-choice-btn" data-choice="${id}" aria-pressed="false"><span class="quiz-choice-key">${id}</span><span class="quiz-choice-body"><span>${escape(ch)}</span><span class="quiz-choice-tag" hidden></span></span></button>${diag?`<div class="quiz-diag" id="quiz-diag-${p.ci}-${p.qi}-${id}" hidden>${escape(diag)}</div>`:''}</li>`;
+      const choiceText=stripChoicePrefix(ch,id);
+      return `<li><button type="button" class="quiz-choice-btn" data-choice="${id}" aria-pressed="false"><span class="quiz-choice-key">${id}</span><span class="quiz-choice-body"><span>${escape(choiceText)}</span><span class="quiz-choice-tag" hidden></span></span></button>${diag?`<div class="quiz-diag" id="quiz-diag-${p.ci}-${p.qi}-${id}" hidden>${escape(diag)}</div>`:''}</li>`;
     }).join('');
     bodyHtml=`<ol class="quiz-choices">${choicesHtml}</ol>
     <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden></div>
