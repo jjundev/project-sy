@@ -62,6 +62,8 @@ def validate(lesson, source):
                 require(isinstance(chunk, dict), f'{where_s}: invalid chunk')
                 text(chunk.get('word'), f'{where_s}.chunk.word')
                 text(chunk.get('meaning'), f'{where_s}.chunk.meaning')
+                if 'role' in chunk and chunk['role'] is not None:
+                    require(chunk['role'] in ('core', 'mod', 'conn'), f'{where_s}.chunk.role must be core, mod, or conn')
             require(normalized(' '.join(c['word'] for c in chunks)) == normalized(sentence['en']), f'{where_s}: chunks do not reconstruct source')
             vocab = sentence.get('vocab')
             require(isinstance(vocab, list) and 1 <= len(vocab) <= 3, f'{where_s}: supply 1–3 relevant vocabulary entries')
@@ -69,6 +71,8 @@ def validate(lesson, source):
                 require(isinstance(entry, dict), f'{where_s}: invalid vocabulary')
                 for field in ('term', 'meaning', 'detail'):
                     text(entry.get(field), f'{where_s}.vocab.{field}')
+                if 'pos' in entry and entry['pos'] is not None:
+                    text(entry.get('pos'), f'{where_s}.vocab.pos')
     return {'passages': len(chapters), 'sentences': sum(len(c['sentences']) for c in chapters)}
 
 

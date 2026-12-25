@@ -65,6 +65,16 @@ class PipelineTests(unittest.TestCase):
     def test_valid_lesson_preserves_source_and_unicode(self):
         self.module('validate_content').validate(sample_lesson(), sample_source())
 
+    def test_optional_role_and_pos_validation(self):
+        mod = self.module('validate_content')
+        lesson = sample_lesson()
+        lesson['chapters'][0]['sentences'][0]['chunks'][0]['role'] = 'core'
+        lesson['chapters'][0]['sentences'][0]['vocab'][0]['pos'] = 'adv.'
+        mod.validate(lesson, sample_source())
+        lesson['chapters'][0]['sentences'][0]['chunks'][0]['role'] = 'invalid'
+        with self.assertRaises(ValueError):
+            mod.validate(lesson, sample_source())
+
     def test_renderer_embeds_data_safely_and_uses_new_metadata(self):
         mod = self.module('render_html')
         lesson = sample_lesson()

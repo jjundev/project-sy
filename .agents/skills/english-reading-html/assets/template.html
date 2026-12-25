@@ -4,203 +4,943 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@@TITLE@@</title>
-<script>try{const savedTheme=localStorage.getItem('english-reading-theme');if(savedTheme==='light'||savedTheme==='dark')document.documentElement.dataset.theme=savedTheme;}catch(e){}</script>
+<script>try{const t=localStorage.getItem('english-reading-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-:root{--bg:#ffffff;--fg:#111111;--accent:#1677ff;--surface:#f7f8fa;--muted:#6b7280;--border:#d9dee7;--font:Pretendard,system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;--small:24px;--body:30px;--h3:38px;--h2:48px;--h1:60px;--display:75px;--unit:8px;--radius:8px;--border-width:1px;--duration:180ms;--pad:64px;--gap:64px;--region-gap:40px;--canvas-width:1600px;--canvas-height:1000px}
-*{box-sizing:border-box}body{margin:0;color:var(--fg);background:var(--bg);font-family:var(--font);font-weight:400}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:4px}button:hover{border-color:var(--fg)}button:disabled{cursor:default;opacity:.55}button:disabled:hover{border-color:var(--border)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:0;word-break:keep-all;text-wrap:balance}p{line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}button{transition:border-color var(--duration) ease-out,background var(--duration) ease-out}a{color:var(--fg)}
-.chrome{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:var(--border-width) solid var(--border);padding:16px 32px;background:var(--bg)}.brand{display:flex;align-items:center;gap:16px}.brand-mark{width:8px;height:32px;background:var(--accent)}.brand-name{font-size:var(--small);font-weight:700}.course{font-size:var(--small);color:var(--muted)}.chapter-select{max-width:480px;font-size:var(--small);padding:8px 40px 8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
-.slide{min-height:calc(100vh - 164px);max-width:1760px;margin:auto;padding:40px var(--pad) 48px}.eyebrow{font-size:var(--small);color:var(--muted);letter-spacing:.02em;line-height:1.5}.blue{color:var(--accent)}.latin{letter-spacing:.08em}.slide-header{display:flex;gap:24px;align-items:center;justify-content:space-between;margin-bottom:24px}.slide-title{font-size:var(--h3)}.mini-tag{border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-size:var(--small);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:var(--gap)}.main{min-width:0}.sentence-box{border-top:3px solid var(--accent);padding:16px 0 24px}.sentence{font-size:var(--body);line-height:1.5;word-break:normal;overflow-wrap:anywhere;max-width:65ch}.sentence-meta{display:flex;gap:16px;align-items:center;margin-bottom:8px;font-size:var(--small);color:var(--muted)}.continuation{font-size:var(--small);font-weight:700}.practice-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.practice-head h3{font-size:var(--small)}.practice-head p{font-size:var(--small);color:var(--muted)}.token-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.token{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:12px 8px;border:1px solid var(--border);background:var(--bg);border-radius:var(--radius);min-height:96px;min-width:0}.token.active{border-color:var(--fg);background:var(--surface)}.token .word{display:block;font-size:var(--small);font-weight:700;line-height:1.35;overflow-wrap:anywhere;max-width:100%}.token .meaning{display:block;font-size:var(--small);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}.token .mask{color:var(--muted);font-size:var(--small);line-height:1.5}.selected-meaning{font-size:var(--small);line-height:1.5;padding:8px 0;min-height:52px}.selected-meaning strong{font-weight:700}.answer-box{margin-top:8px;border-top:1px solid var(--border);padding-top:16px}.answer-label{font-size:var(--small);font-weight:700;margin-bottom:8px}.translation{font-size:var(--small);line-height:1.7}.hidden-help{font-size:var(--small);color:var(--muted)}.structure{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}.structure summary{cursor:pointer;font-size:var(--small);font-weight:700;line-height:1.5}.structure p{font-size:var(--small);margin-top:8px}.sidebar{background:var(--surface);border-radius:var(--radius);padding:24px;align-self:start}.sidebar-title{font-size:var(--body);margin-bottom:8px}.sidebar-sub{font-size:var(--small);color:var(--muted);line-height:1.5;margin-bottom:24px}.vocab-list{display:flex;flex-direction:column;gap:24px}.vocab-item+.vocab-item{border-top:1px solid var(--border);padding-top:24px}.vocab-term{font-size:var(--body);font-weight:700;line-height:1.35;overflow-wrap:anywhere}.vocab-meaning{font-size:var(--small);font-weight:700;margin-top:8px}.vocab-detail{font-size:var(--small);line-height:1.7;margin-top:8px}.source{font-size:var(--small);color:var(--muted);line-height:1.5;margin-top:24px}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 32px;border-top:1px solid var(--border);background:var(--bg)}.controls{display:flex;gap:16px;align-items:center}.control{font-size:var(--small);font-weight:700;letter-spacing:.02em;padding:16px 28px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)}.control.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}#reveal{display:none!important}.page-number{font-size:var(--small);white-space:nowrap;font-variant-numeric:tabular-nums}.progress{height:4px;background:var(--border)}.progress-fill{height:4px;background:var(--accent);width:0;transition:width var(--duration) ease-out}.key-hint{font-size:var(--small);color:var(--muted)}
-.cover{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:64px;align-items:center;min-height:680px}.cover h1{font-size:clamp(48px,4.7vw,var(--display));margin:24px 0 32px;max-width:13em}.cover-copy{font-size:var(--body);max-width:32em}.cover-steps{margin-top:48px;display:flex;gap:32px;flex-wrap:wrap}.step{border-top:1px solid var(--border);padding-top:16px;flex:1;min-width:176px}.step-number{font-size:var(--h2);font-weight:700;line-height:1.35;color:var(--accent)}.step p{font-size:var(--small);margin-top:8px}.cover-aside{background:var(--surface);border-radius:var(--radius);padding:32px}.cover-aside h2{font-size:var(--body);margin-bottom:24px}.cover-aside p{font-size:var(--small);margin-top:16px}.cover-aside strong{display:block;font-size:var(--h2);line-height:1.35}.chapter-intro{max-width:1120px;padding-top:48px}.chapter-big{font-size:clamp(48px,4.5vw,var(--display));margin:32px 0;max-width:15em}.chapter-description{font-size:var(--body);max-width:36em}.chapter-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px}.chapter-summary .block{border-top:1px solid var(--border);padding-top:24px}.block h3{font-size:var(--body);margin-bottom:16px}.block p{font-size:var(--small)}.recap{max-width:1200px;padding-top:24px}.recap h1{font-size:var(--h1);margin:24px 0 40px}.recap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.recap-item{padding:24px;background:var(--surface);border-radius:var(--radius)}.recap-item h2{font-size:var(--body);margin:16px 0}.recap-item p{font-size:var(--small)}.recap-bottom{margin-top:40px;font-size:var(--body)}
-@media(min-width:1600px){.sentence{font-size:var(--body)}}@media(max-width:1399px){:root{--pad:40px}.token-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.layout{grid-template-columns:minmax(0,2.6fr) minmax(280px,1fr)}.course,.key-hint{display:none}.cover{gap:32px}.chapter-summary{margin-top:40px}}@media(max-width:1000px){:root{--pad:24px}.layout,.cover{grid-template-columns:1fr}.sidebar{margin-top:8px}.vocab-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.vocab-item+.vocab-item{border-top:0;padding-top:0}.cover{min-height:auto}.cover-aside{margin-top:24px}.chapter-summary,.recap-grid{grid-template-columns:1fr}.chapter-select{max-width:400px}.footer{flex-wrap:wrap}.slide-title{font-size:var(--body)}}@media(max-width:650px){.chrome{padding:16px 24px;align-items:stretch;flex-direction:column;gap:16px}.brand-name,.chapter-select{font-size:var(--small)}.chapter-select{max-width:100%;width:100%}.slide{padding-top:24px}.slide-header{align-items:flex-start;flex-direction:column;gap:8px}.token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sentence{font-size:var(--small)}.vocab-list{grid-template-columns:1fr}.vocab-item+.vocab-item{border-top:1px solid var(--border);padding-top:24px}.footer{padding:16px 24px;gap:16px}.controls{flex-wrap:wrap}.control{padding:16px 24px}.practice-head{align-items:flex-start;flex-direction:column;gap:8px}.cover h1,.chapter-big{font-size:var(--h2)}.cover-copy,.chapter-description{font-size:var(--small)}.cover-steps{gap:16px;margin-top:32px}.step{min-width:100%}.recap h1{font-size:var(--h2)}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media print{.chrome,.footer,.progress{display:none}.slide{min-height:auto}.token .meaning,.translation{display:block!important}.token .mask,.hidden-help{display:none!important}}
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --surface:#f9fafb;
+  --pill:#f2f4f6;
+  --pill-hover:#e5e8eb;
+  --divider:#f2f4f6;
+  --fg:#191f28;
+  --fg-secondary:#4e5968;
+  --muted:#8b95a1;
+  --accent:#3182f6;
+  --accent-hover:#1b64da;
+  --accent-soft:#e8f3ff;
+  --success:#03b26c;
+  --role-core:rgba(49,130,246,.55);
+  --role-mod:rgba(139,92,246,.55);
+  --role-conn:rgba(245,158,11,.6);
+  --scrim:rgba(0,0,0,.36);
+  --font:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;
+  --font-en:"Inter",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --text-sentence:clamp(24px,2.3vw,30px);
+  --radius-sm:10px;
+  --radius:14px;
+  --radius-lg:18px;
+  --header-h:56px;
+  --footer-h:64px;
+  --left-w:248px;
+  --right-w:300px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --duration:160ms;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17171c;
+  --surface:#1e1e24;
+  --pill:#2c2c35;
+  --pill-hover:#383844;
+  --divider:rgba(255,255,255,.06);
+  --fg:#f9fafb;
+  --fg-secondary:#b0b8c1;
+  --muted:#6b7684;
+  --accent:#4593fc;
+  --accent-hover:#3182f6;
+  --accent-soft:rgba(49,130,246,.16);
+  --success:#34d399;
+  --role-core:rgba(69,147,252,.65);
+  --role-mod:rgba(167,139,250,.65);
+  --role-conn:rgba(251,191,36,.65);
+  --scrim:rgba(0,0,0,.6);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#17171c;
+    --surface:#1e1e24;
+    --pill:#2c2c35;
+    --pill-hover:#383844;
+    --divider:rgba(255,255,255,.06);
+    --fg:#f9fafb;
+    --fg-secondary:#b0b8c1;
+    --muted:#6b7684;
+    --accent:#4593fc;
+    --accent-hover:#3182f6;
+    --accent-soft:rgba(49,130,246,.16);
+    --success:#34d399;
+    --role-core:rgba(69,147,252,.65);
+    --role-mod:rgba(167,139,250,.65);
+    --role-conn:rgba(251,191,36,.65);
+    --scrim:rgba(0,0,0,.6);
+  }
+}
 
-/* 16:10 presentation canvas; long explanations remain accessible by scrolling. */
-body{background:var(--surface);min-height:100vh;display:grid;place-items:center}
-.deck-frame{width:var(--canvas-width);height:var(--canvas-height);aspect-ratio:16 / 10;display:grid;grid-template-rows:auto minmax(0,1fr) 4px auto;background:var(--bg);zoom:var(--deck-scale,1)}
-.slide{width:100%;max-width:none;min-height:0;height:100%;margin:0;padding:48px var(--pad);overflow-y:auto;scrollbar-color:var(--border) var(--bg);scrollbar-width:thin}
-.chrome,.footer{padding-left:var(--pad);padding-right:var(--pad)}
-.slide-header{margin-bottom:var(--region-gap)}
-.sentence-box{padding:0 0 var(--region-gap);border-top:0}
-.practice-head{margin-bottom:24px}.token-grid{gap:16px}
-.selected-meaning{padding:16px 0;min-height:64px}
-.answer-box{margin-top:16px;padding-top:24px}
-.structure{margin-top:var(--region-gap);padding-top:24px}
-.sidebar{padding:32px}.sidebar-title{margin-bottom:32px}
-.vocab-list{gap:32px}.vocab-item+.vocab-item{padding-top:32px}
-.cover{gap:var(--gap);min-height:100%;align-items:center}
-.cover-steps{margin-top:64px;gap:40px}.cover-aside p{margin-top:32px}
-.chapter-summary{margin-top:64px;gap:48px}.recap-grid{gap:48px}
-::selection{background:var(--accent);color:var(--bg)}
-@media(min-width:651px) and (max-width:1399px){:root{--pad:64px}.token-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.layout,.cover{grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:var(--gap)}.vocab-list{display:flex;flex-direction:column}.vocab-item+.vocab-item{border-top:1px solid var(--border);padding-top:32px}.chapter-summary,.recap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.slide-title{font-size:var(--h3)}.cover-aside{margin-top:0}.footer{flex-wrap:nowrap}}
-@media(max-width:650px){body{display:block}.deck-frame{width:100%;height:auto;min-height:100vh;aspect-ratio:auto;zoom:1;grid-template-rows:auto auto 4px auto}.slide{height:auto;overflow:visible;padding:32px 24px}.chrome,.footer{padding-left:24px;padding-right:24px}.layout,.cover{gap:48px}.sidebar{margin-top:0;padding:24px}.token-grid{gap:16px}.cover-aside{margin-top:0}.cover-steps{margin-top:48px;gap:32px}.chapter-summary{gap:32px}.recap-grid{gap:32px}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--fg);
+  background:var(--bg);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default;opacity:.35}
+[hidden]{display:none!important}
+h1,h2,p,ul{margin:0}
+h1,h2{line-height:1.35;letter-spacing:-.025em;word-break:keep-all}
+p{word-break:keep-all;overflow-wrap:anywhere}
+::selection{background:var(--accent);color:#fff}
 
+.app{
+  min-height:100vh;
+  min-height:100dvh;
+  height:100dvh;
+  display:grid;
+  grid-template-rows:var(--header-h) 2px minmax(0,1fr) var(--footer-h);
+  background:var(--bg);
+}
 
-/* Phrase practice: retain complete meaning units and match each with its gloss. */
-.token-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.token{padding:16px 24px;gap:16px;min-height:104px}
-.token .word{line-height:1.5;overflow-wrap:normal;word-break:normal}
-.token .meaning{line-height:1.7;word-break:keep-all}
-.chunk-divider{color:var(--muted);padding:0 4px}
-@media(min-width:651px) and (max-width:1399px){.token-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
-@media(max-width:650px){.token-grid{grid-template-columns:1fr;gap:24px}.token{padding:16px 24px}}
+/* Header */
+.chrome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:0 16px;
+  background:var(--bg);
+  min-width:0;
+}
+.header-left,.header-right{display:flex;align-items:center;gap:6px;min-width:0}
+.header-left{flex:1}
+.brand-name{
+  font-size:15px;
+  font-weight:700;
+  color:var(--fg);
+  letter-spacing:-.015em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-left:4px;
+}
 
-
-/* Compact teaching notes in the right panel. */
-:root{--panel-heading:24px;--panel-term:22px;--panel-body:20px;--panel-note:18px;--panel-source:16px}
-.sidebar-title{font-size:var(--panel-heading);margin-bottom:24px}
-.sidebar .vocab-term{font-size:var(--panel-term);line-height:1.5}
-.sidebar .vocab-meaning{font-size:var(--panel-body);line-height:1.7}
-.sidebar .vocab-detail{font-size:var(--panel-note);line-height:1.7}
-.sidebar .source{font-size:var(--panel-source);line-height:1.5}
-.grammar-section{margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
-.grammar-section h2{font-size:var(--panel-heading);line-height:1.35;margin-bottom:16px}
-.grammar-section p{font-size:var(--panel-note);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
-
-
-/* Bounded sidebar: alternate vocabulary and grammar rather than stacking them. */
-:root{--panel-height:640px;--panel-heading:22px;--panel-term:20px;--panel-body:18px;--panel-note:16px}
-.sidebar{height:var(--panel-height);padding:24px;display:flex;flex-direction:column;gap:0;min-width:0}
-.panel-tabs{display:flex;gap:8px;margin-bottom:24px}
-.panel-tab{flex:1;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-size:var(--panel-body);line-height:1.5;letter-spacing:.02em}
-.panel-tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:700}
-.sidebar-title{margin-bottom:16px}.sidebar .vocab-list{display:flex;flex-direction:column;gap:16px}
-.sidebar .vocab-item+.vocab-item{padding-top:16px}
-.sidebar .vocab-term{line-height:1.35}.sidebar .vocab-meaning{margin-top:4px;line-height:1.5}
-.sidebar .vocab-detail{margin-top:8px;line-height:1.6}
-.sidebar .grammar-section{margin:0;padding:0;border:0}
-.sidebar .grammar-section h2{font-size:var(--panel-heading);margin-bottom:16px}
-.sidebar .grammar-section p{font-size:var(--panel-note);line-height:1.6}
-.sidebar .source{margin-top:auto;padding-top:16px}
-@media(max-width:650px){.sidebar{height:auto;min-height:400px}.sidebar .source{margin-top:24px}}
-
-
-/* Current sentence is the top title; source sentence carries visual emphasis. */
-:root{--source-size:40px;--top-title-size:30px}
-.chrome .brand-name{font-size:var(--top-title-size);font-weight:700;line-height:1.35}
-.sentence{font-size:var(--source-size);font-weight:700;line-height:1.5;max-width:65ch}
-.continuation-label{font-size:var(--small);color:var(--muted);line-height:1.5;margin-bottom:24px}
-@media(min-width:1600px){.sentence{font-size:var(--source-size)}}
-@media(max-width:650px){.chrome .brand-name{font-size:24px}.sentence{font-size:30px;line-height:1.5}}
-
-
-/* The translation fills in source order as phrase cards are opened. */
-.translation-gap,.translation-divider{color:var(--muted)}
-.translation-part{color:var(--fg)}
-.provided-translation{margin-top:24px;font-size:var(--small);line-height:1.7}
-.provided-translation summary{cursor:pointer;font-weight:700}
-.provided-translation p{margin-top:16px}
-
-
-/* Completed phrase practice reveals the continuous full-sentence translation. */
-.whole-translation{margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
-.whole-translation h2{font-size:var(--small);font-weight:700;line-height:1.35;margin-bottom:16px}
-.whole-translation p{font-size:var(--small);line-height:1.7;max-width:65ch}
-
-/* Navigation bar matched to the supplied reference: previous / count / next. */
-.footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
-.controls{display:contents}
-#prev{grid-column:1;grid-row:1;justify-self:start;background:var(--surface);border-color:var(--surface);color:var(--fg)}
-#next{grid-column:3;grid-row:1;justify-self:end;background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.control{min-width:clamp(180px,22vw,280px);min-height:72px;padding:16px 32px;font-size:var(--body)}
-.page-number{grid-column:2;grid-row:1;text-align:center}
-@media(max-width:650px){.footer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;padding:12px 16px}.control{min-width:0;width:100%;min-height:64px;padding:12px 16px;font-size:var(--small)}.page-number{font-size:16px}}
-
-/* Theme preference, header controls, and responsive lesson panel. */
-:root{color-scheme:light;--scrim:#111111}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#111111;--fg:#ffffff;--surface:#111111;--muted:#d9dee7;--border:#6b7280}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111111;--fg:#ffffff;--surface:#111111;--muted:#d9dee7;--border:#6b7280}}
-.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;min-width:0}
-.header-tools{display:flex;align-items:center;gap:8px;flex:none}
-.header-button,.panel-close{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;min-height:48px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--fg);font-size:var(--small);font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.header-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.header-button:hover,.panel-close:hover{border-color:var(--fg)}
+.icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  height:36px;
+  min-width:36px;
+  padding:0 10px;
+  border-radius:var(--radius-sm);
+  color:var(--fg-secondary);
+  font-size:13.5px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:background var(--duration) var(--ease),color var(--duration) var(--ease);
+}
+.icon-btn:hover{background:var(--pill);color:var(--fg)}
+.icon-btn[aria-pressed="true"],.icon-btn.active-toggle{
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .theme-icon-sun{display:none}
 :root[data-theme="dark"] .theme-icon-sun{display:block}
 :root[data-theme="dark"] .theme-icon-moon{display:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-icon-sun{display:block}:root:not([data-theme="light"]) .theme-icon-moon{display:none}}
-.panel-head{display:flex;align-items:center;gap:8px;margin-bottom:24px}
-.panel-head .panel-tabs{flex:1;min-width:0;margin-bottom:0}
-.panel-close{flex:none}
-.layout[data-panel-open="false"]{grid-template-columns:minmax(0,1fr)}
-.layout[data-panel-open="false"] .sidebar{display:none}
-.panel-scrim{display:none}
-@media(max-width:650px){
- .header-actions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;width:100%}
- .header-tools{gap:8px}
- .header-button{min-width:48px;padding:8px}
- .panel-toggle-label{display:none}
- .header-actions .chapter-select{width:100%;max-width:none;min-width:0}
- .layout[data-panel-open="false"] .sidebar,.layout[data-panel-open="true"] .sidebar{display:flex;position:fixed;top:0;right:0;bottom:0;z-index:51;width:min(440px,88vw);height:100vh;height:100dvh;max-height:none;margin:0;padding:24px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform var(--duration) ease-out,visibility var(--duration) ease-out}
- .layout[data-panel-open="true"] .sidebar{transform:translateX(0);visibility:visible;pointer-events:auto}
- .panel-scrim:not([hidden]){display:block;position:fixed;inset:0;z-index:50;width:100%;height:100%;padding:0;border:0;border-radius:0;background:var(--scrim);opacity:.48}
- .sidebar .panel-tabs{margin-bottom:0}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-icon-sun{display:block}
+  :root:not([data-theme="light"]) .theme-icon-moon{display:none}
 }
-@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
+
+/* Progress Bar */
+.progress{height:2px;background:var(--divider);overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);width:0;transition:width 240ms var(--ease)}
+
+/* Workspace */
+.workspace{
+  display:grid;
+  grid-template-columns:var(--left-w) minmax(0,1fr) var(--right-w);
+  min-height:0;
+  position:relative;
+  background:var(--bg);
+}
+.workspace[data-left-open="false"]{grid-template-columns:0 minmax(0,1fr) var(--right-w)}
+.workspace[data-right-open="false"]{grid-template-columns:var(--left-w) minmax(0,1fr) 0}
+.workspace[data-left-open="false"][data-right-open="false"]{grid-template-columns:0 minmax(0,1fr) 0}
+.workspace[data-has-right="false"]{grid-template-columns:var(--left-w) minmax(0,1fr) 0}
+.workspace[data-has-right="false"][data-left-open="false"]{grid-template-columns:0 minmax(0,1fr) 0}
+
+/* Left Panel */
+.left-panel{
+  grid-column:1;
+  background:var(--surface);
+  border-right:1px solid var(--divider);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+.workspace[data-left-open="false"] .left-panel{display:none}
+.drawer-close{
+  display:none;
+  align-items:center;
+  justify-content:flex-end;
+  padding:10px 12px 2px;
+  flex:none;
+}
+.close-icon-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:var(--radius-sm);
+  color:var(--muted);
+}
+.close-icon-btn:hover{background:var(--pill);color:var(--fg)}
+.close-icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.outline-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:14px 10px 20px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--pill-hover) transparent;
+}
+.outline-group{margin-bottom:14px}
+.outline-chapter-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  padding:7px 10px;
+  border-radius:var(--radius-sm);
+  text-align:left;
+  font-size:13px;
+  font-weight:700;
+  color:var(--fg);
+  transition:background var(--duration) var(--ease);
+}
+.outline-chapter-btn:hover{background:var(--pill)}
+.outline-chapter-btn[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.outline-sentences{list-style:none;padding:3px 0 0 6px;display:flex;flex-direction:column;gap:2px}
+.outline-sent-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:var(--radius-sm);
+  text-align:left;
+  font-size:13px;
+  color:var(--fg-secondary);
+  transition:background var(--duration) var(--ease),color var(--duration) var(--ease);
+}
+.outline-sent-btn:hover{background:var(--pill);color:var(--fg)}
+.outline-sent-btn[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.outline-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--pill-hover);
+  flex:none;
+}
+.outline-sent-btn[data-state="partial"] .outline-dot{background:var(--accent)}
+.outline-sent-btn[data-state="done"] .outline-dot{background:var(--success)}
+.outline-sent-num{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);flex:none}
+.outline-sent-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;font-family:var(--font-en)}
+.outline-footer{
+  padding:10px 14px;
+  border-top:1px solid var(--divider);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:none;
+}
+.outline-progress-text{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.text-btn{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  padding:5px 8px;
+  border-radius:8px;
+  transition:background var(--duration) var(--ease),color var(--duration) var(--ease);
+}
+.text-btn:hover{background:var(--pill);color:var(--fg)}
+
+/* Center Main Area */
+.slide{
+  grid-column:2;
+  min-width:0;
+  min-height:0;
+  overflow-y:auto;
+  padding:52px 48px 64px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--pill-hover) transparent;
+}
+.slide-inner{max-width:720px;margin:0 auto}
+
+/* Cover / Chapter Intro / Recap */
+.hero{padding:48px 0 24px;max-width:540px}
+.hero-label{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px}
+.hero h1{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:16px;color:var(--fg)}
+.hero-sub{font-size:17px;color:var(--fg-secondary);line-height:1.7;margin-bottom:28px}
+.hero-meta{font-size:14px;color:var(--muted);margin-bottom:32px;font-variant-numeric:tabular-nums}
+.hero-pill{
+  display:inline-block;
+  padding:8px 16px;
+  border-radius:12px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-family:var(--font-en);
+  font-size:16px;
+  font-weight:700;
+  margin-bottom:28px;
+}
+
+/* Lesson View */
+.sentence-num{
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  margin-bottom:20px;
+}
+
+.reading-stage{margin-bottom:32px}
+.chunk-flow{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:18px 4px;
+}
+.chunk-unit{
+  display:inline-flex;
+  align-items:flex-start;
+  gap:4px;
+  max-width:100%;
+}
+.token{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:12px;
+  max-width:100%;
+  transition:background var(--duration) var(--ease);
+}
+.token:hover{background:var(--pill)}
+.token.active{background:var(--accent-soft)}
+.token .word{
+  font-family:var(--font-en);
+  font-size:var(--text-sentence);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.018em;
+  color:var(--fg);
+  word-break:normal;
+  overflow-wrap:anywhere;
+  padding-bottom:2px;
+}
+.token[data-role="core"] .word{box-shadow:inset 0 -2px 0 var(--role-core)}
+.token[data-role="mod"] .word{box-shadow:inset 0 -2px 0 var(--role-mod)}
+.token[data-role="conn"] .word{box-shadow:inset 0 -2px 0 var(--role-conn)}
+.token .meaning{
+  font-size:17px;
+  font-weight:600;
+  line-height:1.45;
+  color:var(--accent);
+  word-break:keep-all;
+}
+.chunk-divider{
+  align-self:flex-start;
+  padding-top:10px;
+  color:var(--muted);
+  opacity:.3;
+  font-size:20px;
+  font-weight:400;
+  user-select:none;
+}
+
+/* Raw exam-reading mode */
+.reading-stage[data-raw-mode="true"] .chunk-divider{display:none}
+.reading-stage[data-raw-mode="true"] .chunk-flow{gap:8px 2px}
+.reading-stage[data-raw-mode="true"] .token{padding:4px 5px}
+.reading-stage[data-raw-mode="true"] .token .word{box-shadow:none}
+.reading-stage[data-raw-mode="true"] .token.active{padding:6px 10px}
+
+/* Actions */
+.lesson-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:42px;
+  padding:0 18px;
+  border-radius:12px;
+  background:var(--pill);
+  color:var(--fg);
+  font-size:14.5px;
+  font-weight:600;
+  transition:background var(--duration) var(--ease),color var(--duration) var(--ease),transform 100ms ease;
+}
+.btn:hover{background:var(--pill-hover)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.ghost{background:transparent;color:var(--muted);padding:0 12px}
+.btn.ghost:hover{background:var(--pill);color:var(--fg)}
+
+/* Full Translation */
+.whole-translation{
+  background:var(--surface);
+  border-radius:var(--radius-lg);
+  padding:22px 24px;
+}
+.whole-translation p{
+  font-size:19px;
+  font-weight:600;
+  line-height:1.7;
+  color:var(--fg);
+}
+
+/* Right Panel */
+.right-panel{
+  grid-column:3;
+  background:var(--surface);
+  border-left:1px solid var(--divider);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+.workspace[data-right-open="false"] .right-panel,
+.workspace[data-has-right="false"] .right-panel{display:none}
+.right-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:22px 20px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--pill-hover) transparent;
+}
+.panel-section-title{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.vocab-list{display:flex;flex-direction:column;gap:16px}
+.vocab-item{display:flex;flex-direction:column;gap:3px}
+.vocab-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.vocab-term{font-family:var(--font-en);font-size:15.5px;font-weight:700;color:var(--fg);line-height:1.35}
+.vocab-pos{
+  font-family:var(--font-en);
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--accent);
+}
+.vocab-meaning{font-size:14.5px;font-weight:500;color:var(--fg-secondary);line-height:1.45}
+.vocab-detail{font-size:13px;color:var(--muted);line-height:1.55;margin-top:2px}
+
+.panel-divider{height:1px;background:var(--divider);border:0;margin:0}
+.grammar-block p{font-size:14px;line-height:1.7;color:var(--fg-secondary)}
+.grammar-list{
+  padding-left:16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:14px;
+  line-height:1.65;
+  color:var(--fg-secondary);
+}
+
+/* Footer */
+.footer{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 20px;
+  border-top:1px solid var(--divider);
+  background:var(--bg);
+}
+.footer-left{justify-self:start}
+.footer-center{justify-self:center}
+.footer-right{justify-self:end}
+.nav-btn{
+  height:42px;
+  min-width:88px;
+  padding:0 18px;
+  border-radius:12px;
+  background:var(--pill);
+  color:var(--fg);
+  font-size:14.5px;
+  font-weight:700;
+  transition:background var(--duration) var(--ease),transform 100ms ease;
+}
+.nav-btn:hover:not(:disabled){background:var(--pill-hover)}
+.nav-btn:active:not(:disabled){transform:scale(.98)}
+.nav-btn.primary{background:var(--accent);color:#fff}
+.nav-btn.primary:hover:not(:disabled){background:var(--accent-hover)}
+.page-number{font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.panel-scrim{display:none}
+
+/* Narrow / Tablet (< 1280px) */
+@media(max-width:1279px){
+  .workspace,
+  .workspace[data-left-open="false"],
+  .workspace[data-right-open="false"],
+  .workspace[data-left-open="false"][data-right-open="false"],
+  .workspace[data-has-right="false"],
+  .workspace[data-has-right="false"][data-left-open="false"]{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .slide{grid-column:1}
+  .drawer-close{display:flex}
+  .left-panel,.right-panel{
+    display:flex!important;
+    position:fixed;
+    top:0;
+    bottom:0;
+    z-index:51;
+    width:min(320px,84vw);
+    border:0;
+    box-shadow:0 16px 40px rgba(0,0,0,.16);
+    transition:transform 220ms var(--ease),visibility 220ms var(--ease);
+  }
+  .left-panel{left:0;transform:translateX(-100%);visibility:hidden;pointer-events:none}
+  .right-panel{right:0;transform:translateX(100%);visibility:hidden;pointer-events:none}
+  .workspace[data-left-open="true"] .left-panel{transform:translateX(0);visibility:visible;pointer-events:auto}
+  .workspace[data-right-open="true"] .right-panel{transform:translateX(0);visibility:visible;pointer-events:auto}
+  .workspace[data-has-right="false"] .right-panel{display:none!important}
+  .panel-scrim:not([hidden]){
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:var(--scrim);
+  }
+}
+
+@media(max-width:767px){
+  .chrome{padding:0 12px}
+  .slide{padding:28px 18px 44px}
+  .hero{padding:24px 0}
+  .footer{padding:0 14px}
+  .nav-btn{min-width:76px;padding:0 14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+
+@media print{
+  .app{height:auto;display:block}
+  .chrome,.progress,.footer,.left-panel,.right-panel,.panel-scrim,.lesson-actions{display:none!important}
+  .workspace{display:block}
+  .slide{overflow:visible;padding:0}
+  .token .meaning,.whole-translation{display:block!important}
+}
 </style>
 </head>
 <body>
-<div class="deck-frame" id="deckFrame" data-aspect-ratio="16:10">
-<header class="chrome"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1 class="brand-name" id="deckTitle">의미 단위로 끊어 읽기</h1><span class="course" id="courseName"></span></div><div class="header-actions"><div class="header-tools"><button class="header-button panel-toggle" id="panelToggle" type="button" aria-controls="lessonPanel" aria-expanded="true" aria-label="우측 패널 닫기" title="우측 패널 닫기" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path></svg><span class="panel-toggle-label">어휘·문법</span></button><button class="header-button theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"></path></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4-1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button></div><select class="chapter-select" id="chapterSelect" aria-label="지문 선택"></select></div></header>
-<main id="slide" class="slide" aria-label="강의 슬라이드"></main>
-<div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
-<footer class="footer"><div class="controls"><button class="control" id="prev" aria-label="이전 페이지">← 이전</button><button class="control" id="next" aria-label="다음 페이지">다음 →</button><button class="control primary" id="reveal" hidden>해석 공개</button></div><span class="page-number" id="pageNumber" aria-live="polite"></span></footer>
+<div class="app" id="appFrame">
+  <header class="chrome">
+    <div class="header-left">
+      <button class="icon-btn" id="leftToggle" type="button" aria-controls="outlinePanel" aria-expanded="true" aria-label="목차 열기/닫기" title="목차 ([)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+      <h1 class="brand-name" id="deckTitle"></h1>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="rawToggle" type="button" aria-pressed="false" aria-label="원문 보기 전환" title="원문 보기 (R)" hidden>원문</button>
+      <button class="icon-btn" id="panelToggle" type="button" aria-controls="lessonPanel" aria-expanded="true" aria-label="어휘·문법 열기/닫기" title="어휘·문법 (])" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="테마 전환" title="테마 전환">
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"></path></svg>
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4-1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </button>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+  <div class="workspace" id="workspace" data-left-open="true" data-right-open="true" data-has-right="false">
+    <aside class="left-panel" id="outlinePanel" aria-label="목차">
+      <div class="drawer-close">
+        <button type="button" class="close-icon-btn" id="leftClose" aria-label="목차 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <nav class="outline-body" id="outlineNav" aria-label="지문 목록"></nav>
+      <div class="outline-footer">
+        <span class="outline-progress-text" id="outlineStats"></span>
+        <button type="button" class="text-btn" id="resetAllBtn">초기화</button>
+      </div>
+    </aside>
+    <main id="slide" class="slide" aria-label="본문"></main>
+    <aside class="right-panel" id="lessonPanel" aria-label="어휘 및 문법">
+      <div class="drawer-close">
+        <button type="button" class="close-icon-btn" id="rightClose" aria-label="어휘·문법 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="right-body" id="rightBody"></div>
+    </aside>
+    <button type="button" class="panel-scrim" id="panelScrim" aria-label="닫기" tabindex="-1" hidden></button>
+  </div>
+  <footer class="footer">
+    <div class="footer-left">
+      <button class="nav-btn" id="prev" type="button" aria-label="이전">이전</button>
+    </div>
+    <div class="footer-center">
+      <span class="page-number" id="pageNumber" aria-live="polite"></span>
+    </div>
+    <div class="footer-right">
+      <button class="nav-btn primary" id="next" type="button" aria-label="다음">다음</button>
+    </div>
+  </footer>
 </div>
 <script id="lesson-data" type="application/json">@@LESSON_DATA@@</script>
 <script>
 const lessonData=JSON.parse(document.getElementById('lesson-data').textContent);
 const chapters=lessonData.chapters,meta=lessonData.meta;
-// Retain the reference's 24-word pagination; only chunks are shown as cards.
 chapters.forEach(c=>c.sentences.forEach(s=>{s.tokens=s.en.trim().split(/\s+/).map(word=>({word}));}));
 
 const pages=[{type:'cover'}];
-chapters.forEach((chapter,ci)=>{pages.push({type:'chapter',ci});chapter.sentences.forEach((sentence,si)=>{const parts=Math.min(sentence.chunks.length,Math.ceil(sentence.tokens.length/24));for(let part=0;part<parts;part++)pages.push({type:'lesson',ci,si,part,parts});});});
+chapters.forEach((chapter,ci)=>{
+  pages.push({type:'chapter',ci});
+  chapter.sentences.forEach((sentence,si)=>{
+    pages.push({type:'lesson',ci,si,part:0,parts:1});
+  });
+});
 pages.push({type:'recap'});
-function fitCanvas(){const scale=window.innerWidth<=650?1:Math.min(window.innerWidth/1600,window.innerHeight/1000);document.documentElement.style.setProperty('--deck-scale',String(scale));}
-window.addEventListener('resize',()=>{fitCanvas();if(slide.querySelector('.sidebar'))setPanelOpen(panelOpen);});fitCanvas();
-let index=0,revealed=false;
+
+function fitCanvas(){}
+
+const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const compact=meaning=>meaning;
+
+function formatGrammar(note){
+  const lines=String(note||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length<=1)return `<p>${escape(lines[0]||'')}</p>`;
+  return `<ul class="grammar-list">${lines.map(l=>`<li>${escape(l.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ul>`;
+}
+
+function cover(){
+  const totalSentences=chapters.reduce((n,c)=>n+c.sentences.length,0);
+  return `<section class="slide-inner hero">
+    <p class="hero-label">${escape(meta.scope)}</p>
+    <h1>${escape(meta.title)}</h1>
+    <p class="hero-meta">${chapters.length}개 지문 · ${totalSentences}문장</p>
+    <button type="button" class="btn primary" id="startBtn">시작하기</button>
+  </section>`;
+}
+
+function chapterIntro(p){
+  const c=chapters[p.ci];
+  return `<section class="slide-inner hero">
+    <p class="hero-label">${escape(c.label)}</p>
+    <h1>${escape(c.title)}</h1>
+    <p class="hero-sub">${escape(c.summary)}</p>
+    <p class="hero-meta">${c.sentences.length}문장</p>
+    <button type="button" class="btn primary" id="startChapterBtn">읽기 시작</button>
+  </section>`;
+}
+
+function lesson(p){
+  const c=chapters[p.ci],s=c.sentences[p.si];
+  const chunksMarkup=s.chunks.map((t,i)=>{
+    const roleAttr=t.role==='core'||t.role==='mod'||t.role==='conn'?` data-role="${t.role}"`:'';
+    const divider=i<s.chunks.length-1?'<span class="chunk-divider" aria-hidden="true">/</span>':'';
+    return `<span class="chunk-unit"><button type="button" class="token" data-token="${i}"${roleAttr} aria-label="${escape(t.word)}" aria-pressed="false"><span class="word" lang="en">${escape(t.word)}</span><span class="meaning" hidden>${escape(compact(t.meaning))}</span></button>${divider}</span>`;
+  }).join('');
+  return `<section class="slide-inner" aria-labelledby="deckTitle">
+    <p class="sentence-num">${String(p.si+1).padStart(2,'0')} / ${String(c.sentences.length).padStart(2,'0')}</p>
+    <div class="reading-stage" id="readingCard" data-raw-mode="false">
+      <div class="chunk-flow" lang="en">${chunksMarkup}</div>
+    </div>
+    <div class="lesson-actions">
+      <button type="button" class="btn" id="reveal" aria-pressed="false">해석 보기</button>
+      <button type="button" class="btn ghost" id="resetSentence" hidden>초기화</button>
+    </div>
+    <div class="whole-translation" id="wholeTranslation" aria-live="polite" hidden>
+      <p>${escape(s.ko)}</p>
+    </div>
+  </section>`;
+}
+
+function recap(){
+  return `<section class="slide-inner hero">
+    <h1>학습을 마쳤어요</h1>
+    <div class="hero-pill">${escape(meta.recap_expression)}</div>
+    <div><button type="button" class="btn" id="restartBtn">처음으로</button></div>
+  </section>`;
+}
+
+function renderRightPanel(p){
+  const s=chapters[p.ci].sentences[p.si];
+  const vocabHtml=s.vocab.map(v=>{
+    const pos=v.pos?`<span class="vocab-pos">${escape(v.pos)}</span>`:'';
+    const detail=v.detail&&v.detail!=='문장 속에서 이 뜻을 연결하여 읽으세요.'?`<p class="vocab-detail">${escape(v.detail)}</p>`:'';
+    return `<div class="vocab-item"><div class="vocab-head"><span class="vocab-term" lang="en">${escape(v.term)}</span>${pos}</div><p class="vocab-meaning">${escape(v.meaning)}</p>${detail}</div>`;
+  }).join('');
+  return `<div>
+    <h2 class="panel-section-title">어휘</h2>
+    <div class="vocab-list">${vocabHtml}</div>
+  </div>
+  <hr class="panel-divider">
+  <div class="grammar-block">
+    <h2 class="panel-section-title">문법</h2>
+    ${formatGrammar(s.note)}
+  </div>`;
+}
+
+// Runtime UI controller
+const storageKey='english-reading-progress:'+(lessonData.source?.sha256||meta.title||'default');
 const phraseProgress=new Map();
-function sentenceProgress(page){const key=`${page.ci}:${page.si}`;if(!phraseProgress.has(key))phraseProgress.set(key,new Set());return phraseProgress.get(key);}
-const slide=document.getElementById('slide'),reveal=document.getElementById('reveal');
-const panelToggle=document.getElementById('panelToggle'),themeToggle=document.getElementById('themeToggle');
-let panelOpen=window.matchMedia('(min-width: 651px)').matches;
+let index=0,rawMode=false;
+const wideQuery=window.matchMedia('(min-width: 1280px)');
+let leftOpen=wideQuery.matches,rightOpen=wideQuery.matches;
+
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem(storageKey);
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    if(saved&&typeof saved==='object'){
+      if(saved.opened&&typeof saved.opened==='object'){
+        Object.entries(saved.opened).forEach(([k,arr])=>{
+          if(Array.isArray(arr))phraseProgress.set(k,new Set(arr.filter(Number.isInteger)));
+        });
+      }
+      if(Number.isInteger(saved.index)&&saved.index>=0&&saved.index<pages.length)index=saved.index;
+    }
+  }catch(e){}
+}
+function saveProgress(){
+  try{
+    const opened={};
+    phraseProgress.forEach((set,k)=>{if(set.size>0)opened[k]=[...set];});
+    localStorage.setItem(storageKey,JSON.stringify({index,opened}));
+  }catch(e){}
+}
+function sentenceKey(ci,si){return `${ci}:${si}`;}
+function sentenceProgress(page){
+  const key=sentenceKey(page.ci,page.si);
+  if(!phraseProgress.has(key))phraseProgress.set(key,new Set());
+  return phraseProgress.get(key);
+}
+function sentenceState(ci,si){
+  const s=chapters[ci].sentences[si],set=phraseProgress.get(sentenceKey(ci,si));
+  if(!set||set.size===0)return 'none';
+  return set.size>=s.chunks.length?'done':'partial';
+}
+
+const slide=document.getElementById('slide');
+const workspace=document.getElementById('workspace');
+const outlineNav=document.getElementById('outlineNav');
+const outlineStats=document.getElementById('outlineStats');
+const rightBody=document.getElementById('rightBody');
+const leftToggle=document.getElementById('leftToggle');
+const panelToggle=document.getElementById('panelToggle');
+const rawToggle=document.getElementById('rawToggle');
+const themeToggle=document.getElementById('themeToggle');
+const panelScrim=document.getElementById('panelScrim');
+
 const systemThemeQuery=window.matchMedia('(prefers-color-scheme: dark)');
 function resolvedTheme(){return document.documentElement.dataset.theme||(systemThemeQuery.matches?'dark':'light');}
-function updateThemeToggle(){const next=resolvedTheme()==='dark'?'light':'dark',label=next==='dark'?'다크 모드로 전환':'라이트 모드로 전환';themeToggle.setAttribute('aria-label',label);themeToggle.title=label;}
-function setTheme(theme,remember=true){document.documentElement.dataset.theme=theme;if(remember){try{localStorage.setItem('english-reading-theme',theme);}catch(e){}}updateThemeToggle();}
+function updateThemeToggle(){
+  const next=resolvedTheme()==='dark'?'light':'dark';
+  const label=next==='dark'?'다크 모드':'라이트 모드';
+  themeToggle.setAttribute('aria-label',label);
+  themeToggle.title=label;
+}
+function setTheme(theme,remember=true){
+  document.documentElement.dataset.theme=theme;
+  if(remember){try{localStorage.setItem('english-reading-theme',theme);}catch(e){}}
+  updateThemeToggle();
+}
 updateThemeToggle();
 if(systemThemeQuery.addEventListener)systemThemeQuery.addEventListener('change',()=>{if(!document.documentElement.dataset.theme)updateThemeToggle();});
-else if(systemThemeQuery.addListener)systemThemeQuery.addListener(()=>{if(!document.documentElement.dataset.theme)updateThemeToggle();});
-function setPanelOpen(open,{focusPanel=false,restoreFocus=false}={}){const layout=slide.querySelector('.layout'),panel=slide.querySelector('#lessonPanel'),scrim=slide.querySelector('#panelScrim');if(!layout||!panel)return;panelOpen=Boolean(open);const mobile=window.matchMedia('(max-width: 650px)').matches;layout.dataset.panelOpen=String(panelOpen);panel.inert=!panelOpen;panel.setAttribute('aria-hidden',String(!panelOpen));panelToggle.hidden=false;panelToggle.setAttribute('aria-expanded',String(panelOpen));const label=panelOpen?'우측 패널 닫기':'우측 패널 열기';panelToggle.setAttribute('aria-label',label);panelToggle.title=label;scrim.hidden=!(mobile&&panelOpen);slide.querySelector('.main').inert=mobile&&panelOpen;document.querySelector('.chrome').inert=mobile&&panelOpen;document.querySelector('.footer').inert=mobile&&panelOpen;if(focusPanel&&mobile&&panelOpen)panel.querySelector('.panel-close').focus();if(restoreFocus)panelToggle.focus();}
-const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('courseName').textContent=`${meta.course} · ${meta.scope}`;
-const sourceLabel=(c,s)=>s?.printed_page?`p.${s.printed_page}`:c.source?`p.${c.source}`:`PDF p.${s?.pdf_page||c.sentences[0].pdf_page}`;
-const compact=meaning=>meaning;
-const select=document.getElementById('chapterSelect');
-select.innerHTML='<option value="0">시작 · 함께 읽어 봐요</option>'+chapters.map((ch,ci)=>`<option value="${pages.findIndex(p=>p.type==='chapter'&&p.ci===ci)}">${escape(ch.label)} · ${escape(ch.title)}</option>`).join('')+`<option value="${pages.length-1}">마무리 · 배운 방법을 복습해요</option>`;
-select.addEventListener('change',()=>go(Number(select.value)));
-function cover(){return `<section class="cover"><div><p class="eyebrow">${escape(meta.source_title)}</p><h1>의미 단위로 읽고,<br>한 문장으로 이어 봐요</h1><p class="cover-copy">구절부터 문장 전체 뜻까지</p><div class="cover-steps"><div class="step"><span class="step-number">01</span><p>구절을 해석해요</p></div><div class="step"><span class="step-number">02</span><p>표현을 묶어 읽어요</p></div><div class="step"><span class="step-number">03</span><p>제공된 해석과 비교해요</p></div></div></div><aside class="cover-aside"><h2>오늘 함께 읽을 자료</h2><p><strong>${chapters.length}개 지문</strong>${escape(meta.scope)}</p><p><strong>${chapters.reduce((n,c)=>n+c.sentences.length,0)}문장</strong>영어 원문과 제공된 해석을 함께 볼 수 있어요</p></aside></section>`;}
-function chapterIntro(p){const c=chapters[p.ci];return `<section class="chapter-intro"><p class="eyebrow">${escape(c.label)} · 원문 ${escape(sourceLabel(c))}</p><h1 class="chapter-big">${escape(c.title)}</h1><p class="chapter-description">${escape(c.summary)}</p><p class="source">${c.sentences.length}문장</p><p class="source">출처: ${escape(meta.source_title)} · ${escape(sourceLabel(c))}</p></section>`;}
-function lesson(p){const c=chapters[p.ci],s=c.sentences[p.si],perPage=Math.ceil(s.chunks.length/p.parts),start=p.part*perPage,end=Math.min(start+perPage,s.chunks.length),tokens=s.chunks.slice(start,end);
-return `<section aria-labelledby="deckTitle"><div class="layout"><div class="main">${p.parts>1?`<div class="continuation-label">${p.part+1} / ${p.parts}</div>`:''}<div class="sentence-box"><p class="sentence" lang="en">${s.chunks.map(t=>`<span>${escape(t.word)}</span>`).join('<span class="chunk-divider" aria-hidden="true"> / </span>')}</p></div><div class="practice-head"><h3>구절을 나눠 읽어요</h3><p>${start+1}–${end} / ${s.chunks.length}</p></div><div class="token-grid">${tokens.map((t,i)=>`<button type="button" class="token" data-token="${start+i}" aria-label="${escape(t.word)} 구절 뜻을 확인해요" aria-pressed="false"><span class="word" lang="en">${escape(t.word)}</span><span class="meaning" hidden>${escape(compact(t.meaning))}</span><span class="mask" aria-hidden="true">—</span></button>`).join('')}</div><p class="selected-meaning" id="selectedMeaning" aria-live="polite"></p><div class="answer-box"><p class="answer-label">구절을 하나씩 해석해 봐요</p><p class="hidden-help" id="answerHint" hidden></p><p class="translation" id="translation" aria-live="polite" aria-atomic="true"></p><section class="whole-translation" id="wholeTranslation" aria-labelledby="wholeTranslationTitle" aria-live="polite" hidden><h2 id="wholeTranslationTitle">문장 전체 뜻</h2><p>${escape(s.ko)}</p></section></div></div><aside class="sidebar" id="lessonPanel" aria-label="어휘와 문법을 함께 봐요" aria-hidden="false"><div class="panel-head"><div class="panel-tabs" role="tablist" aria-label="설명 선택"><button type="button" class="panel-tab" id="vocabTab" role="tab" aria-selected="true" aria-controls="vocabPanel">어휘</button><button type="button" class="panel-tab" id="grammarTab" role="tab" aria-selected="false" aria-controls="grammarPanel" tabindex="-1">문법</button></div><button type="button" class="panel-close" aria-label="우측 패널 닫기">닫기</button></div><section id="vocabPanel" style="min-height:0;overflow:auto" role="tabpanel" aria-labelledby="vocabTab"><h2 class="sidebar-title">낯선 어휘도 살펴봐요</h2><div class="vocab-list">${s.vocab.map(v=>`<div class="vocab-item"><p class="vocab-term" lang="en">${escape(v.term)}</p><p class="vocab-meaning">${escape(v.meaning)}</p>${v.detail==='문장 속에서 이 뜻을 연결하여 읽으세요.'?'':`<p class="vocab-detail">${escape(v.detail)}</p>`}</div>`).join('')}</div></section><section class="grammar-section" id="grammarPanel" style="min-height:0;overflow:auto" role="tabpanel" aria-labelledby="grammarTab" hidden><h2>문법과 문장 구조를 살펴봐요</h2><p>${escape(s.note)}</p></section><p class="source">${escape(sourceLabel(c,s))} · [${s.no}]</p></aside><button type="button" class="panel-scrim" id="panelScrim" aria-label="우측 패널 닫기" tabindex="-1" hidden></button></div></section>`;}
-function recap(){return `<section class="recap"><p class="eyebrow">마무리 · 다음 문장에도 같은 순서로 해봐요</p><h1>구절의 뜻을 이어 한 문장으로 읽어 봐요</h1><div class="recap-grid"><div class="recap-item"><span class="step-number">01</span><h2>의미 단위로 끊어 읽어요</h2><p>주어·동사·목적어와 수식어를 구별해요. 뜻이 이어지는 구절은 한 묶음으로 읽어 봐요.</p></div><div class="recap-item"><span class="step-number">02</span><h2>표현을 묶어 읽어요</h2><p>${escape(meta.recap_expression)}처럼 함께 쓰이는 표현은 낱말 뜻만 더하지 말고 한 묶음으로 읽어 봐요.</p></div><div class="recap-item"><span class="step-number">03</span><h2>전체 뜻을 연결해요</h2><p>주어와 동사를 찾고 수식어가 무엇을 설명하는지 연결해요. 전체 해석을 보며 내 설명도 다듬어 봐요.</p></div></div><p class="source">출처: ${escape(meta.source_title)} · ${escape(meta.scope)}</p></section>`;}
-function render(){const p=pages[index];document.getElementById('deckTitle').textContent=p.type==='lesson'?`${chapters[p.ci].label} · 문장 ${String(p.si+1).padStart(2,'0')}`:p.type==='chapter'?chapters[p.ci].label:p.type==='recap'?'배운 방법을 복습해요':'의미 단위로 끊어 읽어요';slide.innerHTML=p.type==='cover'?cover():p.type==='chapter'?chapterIntro(p):p.type==='lesson'?lesson(p):recap();if(p.type==='lesson'){setPanelOpen(panelOpen);slide.querySelector('.panel-close').addEventListener('click',()=>setPanelOpen(false,{restoreFocus:true}));slide.querySelector('#panelScrim').addEventListener('click',()=>setPanelOpen(false,{restoreFocus:true}));}else{panelOpen=window.matchMedia('(min-width: 651px)').matches;panelToggle.hidden=true;panelToggle.setAttribute('aria-expanded','false');document.querySelector('.chrome').inert=false;document.querySelector('.footer').inert=false;}document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===pages.length-1;document.getElementById('pageNumber').textContent=`${String(index+1).padStart(2,'0')} / ${pages.length}`;document.getElementById('progress').style.width=`${(index+1)/pages.length*100}%`;reveal.hidden=p.type!=='lesson';revealed=false;reveal.textContent='해석 공개';reveal.setAttribute('aria-pressed','false');if(p.type==='cover')select.value='0';else if(p.type==='recap')select.value=String(pages.length-1);else select.value=String(pages.findIndex(x=>x.type==='chapter'&&x.ci===p.ci));
-const tabs=Array.from(slide.querySelectorAll('.panel-tab'));
-function choosePanel(tab){tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!active;});}
-tabs.forEach((tab,ti)=>{tab.addEventListener('click',()=>choosePanel(tab));tab.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const next=event.key==='Home'?tabs[0]:event.key==='End'?tabs[tabs.length-1]:tabs[(ti+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length];choosePanel(next);next.focus();}});});
-slide.querySelectorAll('.token').forEach(button=>button.addEventListener('click',()=>{const opened=sentenceProgress(p),part=Number(button.dataset.token);if(opened.has(part))opened.delete(part);else opened.add(part);syncTranslation();}));
-if(p.type==='lesson')syncTranslation();}
-function syncTranslation(){const page=pages[index];if(page.type!=='lesson')return;const sentence=chapters[page.ci].sentences[page.si],opened=sentenceProgress(page);
-slide.querySelectorAll('.token').forEach(button=>{const active=opened.has(Number(button.dataset.token));button.setAttribute('aria-pressed',String(active));button.classList.toggle('active',active);button.querySelector('.meaning').hidden=!active;button.querySelector('.mask').hidden=active;});
-const translation=document.getElementById('translation');
-translation.innerHTML=sentence.chunks.map((chunk,ci)=>opened.has(ci)?`<span class="translation-part">${escape(chunk.meaning)}</span>`:`<span class="translation-gap" aria-label="${ci+1}번째 구절 미공개">…</span>`).join('<span class="translation-divider" aria-hidden="true"> / </span>');
-revealed=sentence.chunks.every((chunk,ci)=>opened.has(ci));
-document.getElementById('wholeTranslation').hidden=!revealed;
-document.getElementById('selectedMeaning').textContent='';
-reveal.textContent=revealed?'해석 숨기기':'해석 공개';reveal.setAttribute('aria-pressed',String(revealed));}
 
-function go(target){index=Math.max(0,Math.min(pages.length-1,target));render();slide.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});history.replaceState(null,'',`#page-${index+1}`);}
-function toggleReveal(){const page=pages[index];if(page.type!=='lesson')return;const sentence=chapters[page.ci].sentences[page.si],opened=sentenceProgress(page),complete=sentence.chunks.every((chunk,ci)=>opened.has(ci));if(complete)opened.clear();else sentence.chunks.forEach((chunk,ci)=>opened.add(ci));syncTranslation();}
-document.getElementById('prev').addEventListener('click',()=>go(index-1));document.getElementById('next').addEventListener('click',()=>go(index+1));reveal.addEventListener('click',toggleReveal);panelToggle.addEventListener('click',()=>setPanelOpen(!panelOpen,{focusPanel:!panelOpen}));themeToggle.addEventListener('click',()=>setTheme(resolvedTheme()==='dark'?'light':'dark'));document.addEventListener('keydown',event=>{const mobile=window.matchMedia('(max-width: 650px)').matches;if(event.key==='Escape'&&mobile&&panelOpen){event.preventDefault();setPanelOpen(false,{restoreFocus:true});return;}if(event.key==='Tab'&&mobile&&panelOpen){const panel=slide.querySelector('#lessonPanel'),focusable=panel?Array.from(panel.querySelectorAll('button:not([disabled]),[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')):[];if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}}if(event.target.matches('select,input,textarea,button,summary'))return;if(event.key==='ArrowRight'){event.preventDefault();go(index+1);}else if(event.key==='ArrowLeft'){event.preventDefault();go(index-1);}else if(event.code==='Space'){event.preventDefault();toggleReveal();}});const initial=Number((location.hash.match(/^#page-(\d+)$/)||[])[1]);if(initial>=1&&initial<=pages.length)index=initial-1;render();
+function syncPanels(){
+  const p=pages[index],hasRight=p.type==='lesson',isOverlay=!wideQuery.matches;
+  workspace.dataset.hasRight=String(hasRight);
+  workspace.dataset.leftOpen=String(leftOpen);
+  workspace.dataset.rightOpen=String(hasRight&&rightOpen);
+  leftToggle.setAttribute('aria-expanded',String(leftOpen));
+  leftToggle.classList.toggle('active-toggle',leftOpen);
+  panelToggle.hidden=!hasRight;
+  panelToggle.setAttribute('aria-expanded',String(hasRight&&rightOpen));
+  panelToggle.classList.toggle('active-toggle',hasRight&&rightOpen);
+  rawToggle.hidden=!hasRight;
+  rawToggle.setAttribute('aria-pressed',String(rawMode));
+  panelScrim.hidden=!(isOverlay&&(leftOpen||(hasRight&&rightOpen)));
+}
+function setLeftOpen(open){
+  leftOpen=Boolean(open);
+  if(!wideQuery.matches&&leftOpen)rightOpen=false;
+  syncPanels();
+}
+function setRightOpen(open){
+  rightOpen=Boolean(open);
+  if(!wideQuery.matches&&rightOpen)leftOpen=false;
+  syncPanels();
+}
+
+function renderOutline(){
+  const p=pages[index];
+  let doneCount=0,totalCount=0;
+  const html=chapters.map((ch,ci)=>{
+    const chPageIdx=pages.findIndex(x=>x.type==='chapter'&&x.ci===ci);
+    const isChCurrent=p.type==='chapter'&&p.ci===ci;
+    const items=ch.sentences.map((s,si)=>{
+      totalCount++;
+      const state=sentenceState(ci,si);
+      if(state==='done')doneCount++;
+      const pageIdx=pages.findIndex(x=>x.type==='lesson'&&x.ci===ci&&x.si===si);
+      const cur=p.type==='lesson'&&p.ci===ci&&p.si===si?' aria-current="page"':'';
+      const preview=s.chunks[0]?.word||s.en;
+      return `<li><button type="button" class="outline-sent-btn" data-goto="${pageIdx}" data-state="${state}"${cur}><span class="outline-dot" aria-hidden="true"></span><span class="outline-sent-num">${String(si+1).padStart(2,'0')}</span><span class="outline-sent-preview">${escape(preview)}</span></button></li>`;
+    }).join('');
+    return `<div class="outline-group"><button type="button" class="outline-chapter-btn" data-goto="${chPageIdx}"${isChCurrent?' aria-current="page"':''}><span>${escape(ch.label)}</span></button><ul class="outline-sentences">${items}</ul></div>`;
+  }).join('');
+  outlineNav.innerHTML=html;
+  outlineStats.textContent=`${doneCount} / ${totalCount}`;
+  outlineNav.querySelectorAll('[data-goto]').forEach(btn=>btn.addEventListener('click',()=>{
+    go(Number(btn.dataset.goto));
+    if(!wideQuery.matches)setLeftOpen(false);
+  }));
+}
+
+function syncTranslation(){
+  const page=pages[index];
+  if(page.type!=='lesson')return;
+  const sentence=chapters[page.ci].sentences[page.si],opened=sentenceProgress(page);
+  slide.querySelectorAll('.token').forEach(button=>{
+    const active=opened.has(Number(button.dataset.token));
+    button.setAttribute('aria-pressed',String(active));
+    button.classList.toggle('active',active);
+    button.querySelector('.meaning').hidden=!active;
+  });
+  const complete=sentence.chunks.every((_,ci)=>opened.has(ci));
+  document.getElementById('wholeTranslation').hidden=!complete;
+  const revealBtn=document.getElementById('reveal');
+  if(revealBtn){
+    revealBtn.textContent=complete?'해석 숨기기':'해석 보기';
+    revealBtn.setAttribute('aria-pressed',String(complete));
+  }
+  const resetBtn=document.getElementById('resetSentence');
+  if(resetBtn)resetBtn.hidden=opened.size===0;
+  const card=document.getElementById('readingCard');
+  if(card)card.dataset.rawMode=String(rawMode);
+  saveProgress();
+  renderOutline();
+}
+
+function toggleReveal(){
+  const page=pages[index];
+  if(page.type!=='lesson')return;
+  const sentence=chapters[page.ci].sentences[page.si],opened=sentenceProgress(page);
+  const complete=sentence.chunks.every((_,ci)=>opened.has(ci));
+  if(complete)opened.clear();
+  else sentence.chunks.forEach((_,ci)=>opened.add(ci));
+  syncTranslation();
+}
+
+function render(){
+  const p=pages[index];
+  document.getElementById('deckTitle').textContent=p.type==='lesson'||p.type==='chapter'?chapters[p.ci].label:meta.title;
+  slide.innerHTML=p.type==='cover'?cover():p.type==='chapter'?chapterIntro(p):p.type==='lesson'?lesson(p):recap();
+  if(p.type==='lesson'){
+    rightBody.innerHTML=renderRightPanel(p);
+    slide.querySelectorAll('.token').forEach(btn=>btn.addEventListener('click',()=>{
+      const opened=sentenceProgress(p),part=Number(btn.dataset.token);
+      if(opened.has(part))opened.delete(part);else opened.add(part);
+      syncTranslation();
+    }));
+    document.getElementById('reveal').addEventListener('click',toggleReveal);
+    document.getElementById('resetSentence').addEventListener('click',()=>{
+      sentenceProgress(p).clear();
+      syncTranslation();
+    });
+    syncTranslation();
+  }else{
+    if(p.type==='cover')document.getElementById('startBtn')?.addEventListener('click',()=>go(1));
+    if(p.type==='chapter')document.getElementById('startChapterBtn')?.addEventListener('click',()=>go(index+1));
+    if(p.type==='recap')document.getElementById('restartBtn')?.addEventListener('click',()=>go(0));
+    saveProgress();
+    renderOutline();
+  }
+  syncPanels();
+  document.getElementById('prev').disabled=index===0;
+  document.getElementById('next').disabled=index===pages.length-1;
+  document.getElementById('pageNumber').textContent=`${index+1} / ${pages.length}`;
+  document.getElementById('progress').style.width=`${(index+1)/pages.length*100}%`;
+}
+
+function go(target){
+  index=Math.max(0,Math.min(pages.length-1,target));
+  render();
+  slide.scrollTop=0;
+  history.replaceState(null,'',`#page-${index+1}`);
+}
+
+document.getElementById('prev').addEventListener('click',()=>go(index-1));
+document.getElementById('next').addEventListener('click',()=>go(index+1));
+leftToggle.addEventListener('click',()=>setLeftOpen(!leftOpen));
+panelToggle.addEventListener('click',()=>setRightOpen(!rightOpen));
+document.getElementById('leftClose').addEventListener('click',()=>setLeftOpen(false));
+document.getElementById('rightClose').addEventListener('click',()=>setRightOpen(false));
+panelScrim.addEventListener('click',()=>{setLeftOpen(false);setRightOpen(false);});
+rawToggle.addEventListener('click',()=>{
+  rawMode=!rawMode;
+  syncPanels();
+  const card=document.getElementById('readingCard');
+  if(card)card.dataset.rawMode=String(rawMode);
+});
+themeToggle.addEventListener('click',()=>setTheme(resolvedTheme()==='dark'?'light':'dark'));
+document.getElementById('resetAllBtn').addEventListener('click',()=>{
+  phraseProgress.clear();
+  try{localStorage.removeItem(storageKey);}catch(e){}
+  render();
+});
+wideQuery.addEventListener('change',e=>{
+  if(e.matches){leftOpen=true;rightOpen=true;}
+  else{leftOpen=false;rightOpen=false;}
+  syncPanels();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!wideQuery.matches&&(leftOpen||rightOpen)){
+    event.preventDefault();setLeftOpen(false);setRightOpen(false);return;
+  }
+  if(event.target.matches('select,input,textarea,button,summary,a'))return;
+  if(event.key==='ArrowRight'){event.preventDefault();go(index+1);}
+  else if(event.key==='ArrowLeft'){event.preventDefault();go(index-1);}
+  else if(event.code==='Space'&&pages[index].type==='lesson'){event.preventDefault();toggleReveal();}
+  else if((event.key==='r'||event.key==='R')&&pages[index].type==='lesson'){event.preventDefault();rawToggle.click();}
+  else if(event.key==='['){event.preventDefault();setLeftOpen(!leftOpen);}
+  else if(event.key===']'&&pages[index].type==='lesson'){event.preventDefault();setRightOpen(!rightOpen);}
+});
+
+loadProgress();
+const initial=Number((location.hash.match(/^#page-(\d+)$/)||[])[1]);
+if(initial>=1&&initial<=pages.length)index=initial-1;
+render();
 </script>
 </body>
 </html>

@@ -1,13 +1,18 @@
 {
-  "reference_filename": "index.html",
-  "reference_sha256": "866ef4d399319fc10aac24e776e71cdde03cafe2f3ef316a271746125e11126d",
-  "css_sha256": "7129bba93eaa295434f2fe81bdd18d45348b0c201a62d2700e81b96450600279",
-  "canvas": [
-    1600,
-    1000
-  ],
-  "sample_passages": 8,
-  "sample_sentences": 61,
-  "sample_total_pages": 85,
-  "preserved": "Entire reference CSS cascade. Runtime parameterizes content; vocabulary/grammar panels scroll when needed; pagination is capped by available chunks to prevent empty pages."
+  "template_version": 3,
+  "css_sha256": "2d5679ad52ccaf0d756035d1680e1dd9c14a429e842550e51a4089c6d24c71ea",
+  "layout": {
+    "mode": "fluid-3-column-minimal",
+    "left_panel_width_px": 248,
+    "right_panel_width_px": 300,
+    "center_max_width_px": 720,
+    "desktop_breakpoint_px": 1280,
+    "mobile_breakpoint_px": 768
+  },
+  "breakpoints": {
+    "wide_desktop_min": 1280,
+    "mobile_max": 767
+  },
+  "preserved": "Unified design tokens, fluid 3-column collapsible layout (left outline, 65ch inline chunk reader, right stacked vocab+grammar panel), raw exam-reading toggle, full-sentence pagination without 24-word splits, and backward compatibility with schema_version 1.",
+  "style_system": "Toss Design System (TDS) Minimal"
 }
