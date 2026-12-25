@@ -1,6 +1,6 @@
 {
-  "template_version": 3,
-  "css_sha256": "2d5679ad52ccaf0d756035d1680e1dd9c14a429e842550e51a4089c6d24c71ea",
+  "template_version": 4,
+  "css_sha256": "61f039a116b3364b939727efb362d244420768260f4f4e7806bab345a5593931",
   "layout": {
     "mode": "fluid-3-column-minimal",
     "left_panel_width_px": 248,
@@ -13,6 +13,6 @@
     "wide_desktop_min": 1280,
     "mobile_max": 767
   },
-  "preserved": "Unified design tokens, fluid 3-column collapsible layout (left outline, 65ch inline chunk reader, right stacked vocab+grammar panel), raw exam-reading toggle, full-sentence pagination without 24-word splits, and backward compatibility with schema_version 1.",
+  "preserved": "Unified design tokens, fluid 3-column collapsible layout (left outline with wrapup/quiz status, 65ch inline chunk reader, right stacked vocab+grammar panel), raw exam-reading toggle, chapter wrapup diagram (flow/contrast/problem_solution), choice+short-answer quiz slides with passage toggle, full-sentence pagination without 24-word splits, and backward compatibility with schema_version 1.",
   "style_system": "Toss Design System (TDS) Minimal"
 }

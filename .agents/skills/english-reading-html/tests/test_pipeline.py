@@ -75,6 +75,55 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.validate(lesson, sample_source())
 
+    def test_optional_wrapup_and_quizzes_validation(self):
+        mod = self.module('validate_content')
+        lesson = sample_lesson()
+        lesson['chapters'][0]['wrapup'] = {
+            'layout': 'contrast',
+            'takeaway': '핵심 요지예요.',
+            'nodes': [
+                {'range': '1~2번', 'label': '입장 A', 'title': '객관적', 'text': '사물의 속성'},
+                {'range': '3~5번', 'label': '입장 B', 'title': '주관적', 'text': '눈과 뇌의 해석'},
+            ],
+            'conclusion': '둘 다 맞아요.',
+            'concepts': [{'title': 'color', 'body': '빛과 뇌의 합작품'}],
+        }
+        lesson['chapters'][0]['quizzes'] = [
+            {
+                'type': 'choice',
+                'category': 'comprehension',
+                'title': 'Q1. 주제',
+                'prompt': '이 글의 주제는?',
+                'choices': ['선택 A', '선택 B', '선택 C', '선택 D'],
+                'answer': 'A',
+                'diagnostics': ['정답 해설', '오답 B', '오답 C', '오답 D'],
+            },
+            {
+                'type': 'short',
+                'category': 'language',
+                'title': 'Q2. 빈칸',
+                'prompt': 'We learn ____.',
+                'answers': ['together'],
+                'explanation': '함께라는 뜻이에요.',
+            },
+        ]
+        mod.validate(lesson, sample_source())
+
+        bad_layout = copy.deepcopy(lesson)
+        bad_layout['chapters'][0]['wrapup']['layout'] = 'unknown'
+        with self.assertRaises(ValueError):
+            mod.validate(bad_layout, sample_source())
+
+        bad_quiz = copy.deepcopy(lesson)
+        bad_quiz['chapters'][0]['quizzes'][0]['answer'] = 'Z'
+        with self.assertRaises(ValueError):
+            mod.validate(bad_quiz, sample_source())
+
+        bad_short = copy.deepcopy(lesson)
+        bad_short['chapters'][0]['quizzes'][1]['answers'] = []
+        with self.assertRaises(ValueError):
+            mod.validate(bad_short, sample_source())
+
     def test_renderer_embeds_data_safely_and_uses_new_metadata(self):
         mod = self.module('render_html')
         lesson = sample_lesson()

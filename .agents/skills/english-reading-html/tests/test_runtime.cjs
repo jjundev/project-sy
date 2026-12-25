@@ -49,6 +49,46 @@ assert.match(vm.runInContext('chapterIntro(pages[1])', context), /New chapter/);
 assert.match(vm.runInContext('recap()', context), /read together/);
 assert.doesNotMatch(cover + vm.runInContext('recap()', context), /올림포스|61문장|8개 지문/);
 
+// Check wrapup diagram (contrast & legacy flow) + choice/short-answer quizzes
+const enriched = JSON.parse(JSON.stringify(lesson));
+enriched.chapters[0].wrapup = {
+  layout: 'contrast',
+  takeaway: '함께 공부하는 방식의 두 측면이에요.',
+  nodes: [
+    {range: '1번', label: 'A', title: '함께', text: '서로 도우며 배워요.'},
+    {range: '2번', label: 'B', title: '혼자', text: '스스로 복습해요.'}
+  ],
+  conclusion: '둘을 함께 쓰면 효과가 커요.',
+  concepts: [{title: 'together', body: '함께라는 뜻이에요.'}]
+};
+enriched.chapters[0].quizzes = [
+  {type: 'choice', category: 'comprehension', title: 'Q1', prompt: '핵심은?', choices: ['함께', '혼자', '포기', '암기'], answer: 'A', diagnostics: ['정답', 'X', 'X', 'X']},
+  {type: 'short', category: 'language', title: 'Q2', prompt: 'We learn ____.', answers: ['together', '함께'], hint: 't로 시작', explanation: 'together가 맞아요.'}
+];
+const ctx2 = vm.createContext({document: {getElementById: () => ({textContent: JSON.stringify(enriched)})}});
+vm.runInContext(runtime.slice(0, runtime.indexOf('// Runtime UI controller')), ctx2);
+assert.equal(vm.runInContext('pages.length', ctx2), 8); // cover, chapter, 2 lessons, wrapup, 2 quizzes, recap
+assert.equal(vm.runInContext('pages[4].type', ctx2), 'wrapup');
+assert.equal(vm.runInContext('pages[5].type', ctx2), 'quiz');
+assert.equal(vm.runInContext('pages[6].type', ctx2), 'quiz');
+const wrapupHtml = vm.runInContext('wrapupView(pages[4])', ctx2);
+assert.match(wrapupHtml, /data-layout="contrast"/);
+assert.match(wrapupHtml, /diagram-vs/);
+assert.doesNotMatch(wrapupHtml, /wrapupNextBtn/);
+const mcqHtml = vm.runInContext('quizView(pages[5])', ctx2);
+assert.match(mcqHtml, /내용 이해/);
+assert.match(mcqHtml, /quizPassageToggle/);
+const shortHtml = vm.runInContext('quizView(pages[6])', ctx2);
+assert.match(shortHtml, /해석·문법·어휘/);
+assert.match(shortHtml, /quiz-blank/);
+assert.match(shortHtml, /shortInput/);
+assert.equal(vm.runInContext('isShortCorrect("  TOGETHER. ", ["together"])', ctx2), true);
+assert.equal(vm.runInContext('isShortCorrect("alone", ["together"])', ctx2), false);
+const recapStatsHtml = vm.runInContext('recap({doneSentences: 2, correctQuizzes: 1, answeredQuizzes: 2, wrongItems: [{pageIdx: 6, chapterLabel: "Unit 9", title: "Q2"}]})', ctx2);
+assert.match(recapStatsHtml, /퀴즈 점수/);
+assert.match(recapStatsHtml, /틀린 문제 다시 보기/);
+assert.match(recapStatsHtml, /data-goto="6"/);
+
 // Optionally check a real generated lesson, without operating a browser.
 if (process.argv[2]) {
   const html = fs.readFileSync(process.argv[2], 'utf8');

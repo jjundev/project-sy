@@ -73,7 +73,68 @@ def validate(lesson, source):
                     text(entry.get(field), f'{where_s}.vocab.{field}')
                 if 'pos' in entry and entry['pos'] is not None:
                     text(entry.get('pos'), f'{where_s}.vocab.pos')
+        if 'wrapup' in chapter and chapter['wrapup'] is not None:
+            validate_wrapup(chapter['wrapup'], f'{where}.wrapup')
+        if 'quizzes' in chapter and chapter['quizzes'] is not None:
+            validate_quizzes(chapter['quizzes'], f'{where}.quizzes')
     return {'passages': len(chapters), 'sentences': sum(len(c['sentences']) for c in chapters)}
+
+
+def validate_wrapup(wrapup, where):
+    require(isinstance(wrapup, dict), f'{where}: expected object')
+    text(wrapup.get('takeaway'), f'{where}.takeaway')
+    if 'layout' in wrapup and wrapup['layout'] is not None:
+        require(wrapup['layout'] in ('flow', 'contrast', 'problem_solution'), f'{where}.layout must be flow, contrast, or problem_solution')
+    nodes = wrapup.get('nodes')
+    flow = wrapup.get('flow')
+    require(nodes is not None or flow is not None, f'{where}: nodes or flow required')
+    if nodes is not None:
+        require(isinstance(nodes, list) and len(nodes) >= 2, f'{where}.nodes: at least 2 nodes required')
+        for i, node in enumerate(nodes, 1):
+            require(isinstance(node, dict), f'{where}.nodes[{i}]: expected object')
+            text(node.get('text'), f'{where}.nodes[{i}].text')
+    if flow is not None:
+        require(isinstance(flow, list) and len(flow) >= 2, f'{where}.flow: at least 2 items required')
+        for i, item in enumerate(flow, 1):
+            require(isinstance(item, dict), f'{where}.flow[{i}]: expected object')
+            text(item.get('text'), f'{where}.flow[{i}].text')
+    if 'concepts' in wrapup and wrapup['concepts'] is not None:
+        require(isinstance(wrapup['concepts'], list), f'{where}.concepts: expected list')
+        for i, c in enumerate(wrapup['concepts'], 1):
+            require(isinstance(c, dict), f'{where}.concepts[{i}]: expected object')
+            text(c.get('title'), f'{where}.concepts[{i}].title')
+            text(c.get('body'), f'{where}.concepts[{i}].body')
+
+
+def validate_quizzes(quizzes, where):
+    require(isinstance(quizzes, list) and 1 <= len(quizzes) <= 6, f'{where}: expected 1–6 quiz items')
+    valid_letters = ('A', 'B', 'C', 'D', 'E')
+    for i, q in enumerate(quizzes, 1):
+        qw = f'{where}[{i}]'
+        require(isinstance(q, dict), f'{qw}: expected object')
+        qtype = q.get('type', 'choice')
+        require(qtype in ('choice', 'short'), f'{qw}.type must be choice or short')
+        if 'category' in q and q['category'] is not None:
+            require(q['category'] in ('comprehension', 'language', 'grammar', 'vocab'), f'{qw}.category invalid')
+        text(q.get('prompt'), f'{qw}.prompt')
+        if qtype == 'choice':
+            choices = q.get('choices')
+            require(isinstance(choices, list) and 2 <= len(choices) <= 5, f'{qw}.choices: expected 2–5 options')
+            for ci, ch in enumerate(choices, 1):
+                text(ch, f'{qw}.choices[{ci}]')
+            answer = q.get('answer')
+            require(answer in valid_letters[:len(choices)], f'{qw}.answer must be one of {valid_letters[:len(choices)]}')
+            if 'diagnostics' in q and q['diagnostics'] is not None:
+                diags = q['diagnostics']
+                require(isinstance(diags, list) and len(diags) == len(choices), f'{qw}.diagnostics length mismatch')
+                for di, d in enumerate(diags, 1):
+                    text(d, f'{qw}.diagnostics[{di}]')
+        else:
+            answers = q.get('answers')
+            require(isinstance(answers, list) and len(answers) >= 1, f'{qw}.answers: expected non-empty list')
+            for ai, ans in enumerate(answers, 1):
+                text(ans, f'{qw}.answers[{ai}]')
+            text(q.get('explanation'), f'{qw}.explanation')
 
 
 def main():
