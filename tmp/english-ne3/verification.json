@@ -1,0 +1,74 @@
+{
+  "counts": {
+    "passages": 5,
+    "sentences": 38
+  },
+  "independent_poppler_comparison": [
+    {
+      "page": 2,
+      "language": "en",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 2,
+      "language": "ko",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 4,
+      "language": "en",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 4,
+      "language": "ko",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 7,
+      "language": "en",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 7,
+      "language": "ko",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 12,
+      "language": "en",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 12,
+      "language": "ko",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 13,
+      "language": "en",
+      "poppler_text_matches": true
+    },
+    {
+      "page": 13,
+      "language": "ko",
+      "poppler_text_matches": true
+    }
+  ],
+  "template_css_unchanged": true,
+  "exact_render_matches": true,
+  "pdf_sha256": "dd5d6bd26f934fb0c909e81de148afb068c430f23f75b32d9f98054eecc4f88e",
+  "html_sha256": "2a1942e2d12b0356fa07690e3533879522ae961d3193b6bb793c305aad6dfa1f",
+  "scope": "READING 본문 1–5, numbered bilingual panels on PDF pages 2,4,7,12,13",
+  "page_accounting": {
+    "1": "Pre-reading overview",
+    "2-14": "Reading panels and repeated sentence/grammar explanations; unique full text extracted from 2,4,7,12,13",
+    "15-18": "Dialogue activities",
+    "19-25": "Before/after reading, vocabulary, writing, wrap-up activities"
+  },
+  "browser_visual_check": "Blocked by browser file URL policy; no workaround attempted",
+  "source_notes": [
+    "PDF physical line breaks normalized to spaces in supplied Korean translation.",
+    "본문 3 문장 11: provided Korean 그들은 preserved; singular which explained in grammar note."
+  ]
+}

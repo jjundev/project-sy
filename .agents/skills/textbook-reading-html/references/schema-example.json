@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "의미 단위로 끊어 읽기 · 공통영어2 NE능률(민병천) Lesson 3",
+    "course": "공통영어2 NE능률(민병천)",
+    "scope": "Lesson 3 · 본문 ❶–❺",
+    "source_title": "2022 개정 공통영어2 NE능률(민병천) · Lesson 3 (Knowing Ourselves, Knowing Others)",
+    "recap_expression": "make a deal, be related to, fade away"
+  },
+  "chapters": [
+    {
+      "label": "본문 ❶",
+      "title": "Tae Keller의 책 When You Trap a Tiger",
+      "summary": "Tae Keller의 책 When You Trap a Tiger는 옛 설화 '해님 달님'에서 영감을 받아 호랑이에 대한 대중의 관심을 되살리고자 했습니다.",
+      "source": "2–3",
+      "sentences": [
+        {
+          "no": 1,
+          "pdf_page": 2,
+          "printed_page": 2,
+          "en": "Children around the world learned a bit more about Korean culture when writer Tae Keller published her book When You Trap a Tiger in 2020.",
+          "ko": "전 세계 아이들은 작가 Tae Keller가 2020년에 그녀의 책 When You Trap a Tiger를 출판했을 때 한국 문화에 대해 조금 더 알게 되었다.",
+          "chunks": [
+            {"word": "Children around the world", "meaning": "전 세계 아이들은"},
+            {"word": "learned a bit more", "meaning": "조금 더 알게 되었다"},
+            {"word": "about Korean culture", "meaning": "한국 문화에 대해"},
+            {"word": "when writer Tae Keller published", "meaning": "작가 Tae Keller가 출판했을 때"},
+            {"word": "her book When You Trap a Tiger in 2020.", "meaning": "2020년에 그녀의 책 When You Trap a Tiger를"}
+          ],
+          "vocab": [
+            {"term": "a bit", "meaning": "조금, 약간", "detail": "문장 속에서 more를 수식하며 '조금 더'로 연결됩니다."},
+            {"term": "publish", "meaning": "v. 1. 출판하다 2. 게재하다 3. 공표하다", "detail": "여기서는 책을 '출판하다'의 의미로 쓰였습니다."}
+          ],
+          "note": "접속사 when: <부사절 접속사+완전한 절> '~할 때'를 뜻하는 부사절 접속사 when이 완전한 절(writer Tae Keller ~ in 2020)을 이끌고 있으며, as로 바꿔 쓸 수 있습니다."
+        }
+      ]
+    }
+  ]
+}

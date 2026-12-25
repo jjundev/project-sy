@@ -1,0 +1,1277 @@
+{
+  "schema_version": 1,
+  "source": {
+    "filename": "(2022개정)2025년_공통영어2_NE능률(민병천)_3과_내용정리 플러스.pdf",
+    "sha256": "dd5d6bd26f934fb0c909e81de148afb068c430f23f75b32d9f98054eecc4f88e",
+    "page_count": 25
+  },
+  "chapters": [
+    {
+      "id": "p2-reading1",
+      "label": "본문 1",
+      "source": "2",
+      "sentences": [
+        {
+          "no": 1,
+          "en": "Children around the world learned a bit more about Korean culture when writer Tae Keller published her book When You Trap a Tiger in 2020.",
+          "ko": "전 세계 아이들은 작가 Tae Keller가 2020년에 그녀의 책 When You Trap a Tiger를 출판했을 때 한국 문화에 대해 조금 더 알게 되었다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "Children around the world",
+              "meaning": "전 세계 아이들은"
+            },
+            {
+              "word": "learned a bit more about Korean culture",
+              "meaning": "한국 문화에 대해 조금 더 알게 되었다"
+            },
+            {
+              "word": "when writer Tae Keller published her book When You Trap a Tiger in 2020.",
+              "meaning": "작가 Tae Keller가 2020년에 자신의 책 When You Trap a Tiger를 출판했을 때"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "publish",
+              "meaning": "출판하다",
+              "detail": "책을 세상에 내놓는다는 뜻이에요."
+            },
+            {
+              "term": "a bit",
+              "meaning": "조금",
+              "detail": "비교급 more의 정도를 덧붙여요."
+            }
+          ],
+          "note": "Children이 주어, learned가 동사예요. when 뒤의 절은 언제 한국 문화에 대해 알게 되었는지 설명해요."
+        },
+        {
+          "no": 2,
+          "en": "Its story starts with a girl who meets a tiger.",
+          "ko": "그것의 이야기 는 호랑이를 만난 한 소녀로부터 시작된 다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "Its story",
+              "meaning": "그 책의 이야기는"
+            },
+            {
+              "word": "starts with a girl",
+              "meaning": "한 소녀로부터 시작된다"
+            },
+            {
+              "word": "who meets a tiger.",
+              "meaning": "호랑이를 만나는"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "start with",
+              "meaning": "으로 시작하다",
+              "detail": "이야기의 출발점을 나타내요."
+            }
+          ],
+          "note": "Its는 앞 문장의 책을 가리켜요. who meets a tiger는 a girl을 꾸미는 관계절이에요."
+        },
+        {
+          "no": 3,
+          "en": "Her grandmother knows the tiger as well.",
+          "ko": "그녀의 할머니 역시 그 호랑이를 알고 있다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "Her grandmother",
+              "meaning": "그 소녀의 할머니는"
+            },
+            {
+              "word": "knows the tiger",
+              "meaning": "그 호랑이를 알고 있다"
+            },
+            {
+              "word": "as well.",
+              "meaning": "역시"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "as well",
+              "meaning": "또한, 역시",
+              "detail": "문장 끝에서 too처럼 쓰여요."
+            }
+          ],
+          "note": "Her는 소녀를 가리켜요. as well은 할머니도 호랑이를 안다는 사실을 덧붙여요."
+        },
+        {
+          "no": 4,
+          "en": "When her grandmother gets sick, the girl makes a deal with the tiger.",
+          "ko": "그녀의 할머니가 아프게 되자, 그 소녀는 그 호랑이와 거래를 한 다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "When her grandmother gets sick,",
+              "meaning": "그 소녀의 할머니가 아프게 되자"
+            },
+            {
+              "word": "the girl",
+              "meaning": "그 소녀는"
+            },
+            {
+              "word": "makes a deal with the tiger.",
+              "meaning": "그 호랑이와 거래를 한다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "get sick",
+              "meaning": "아프게 되다",
+              "detail": "get 뒤의 형용사는 변화한 상태를 나타내요."
+            },
+            {
+              "term": "make a deal with",
+              "meaning": "와 거래하다",
+              "detail": "deal은 여기서 거래나 합의라는 뜻이에요."
+            }
+          ],
+          "note": "When절은 사건이 일어나는 때를 나타내요. gets sick의 get은 상태 변화를, makes a deal은 거래하는 행동을 나타내요."
+        },
+        {
+          "no": 5,
+          "en": "Keller’s inspiration for her award-winning book was an old folktale that her halmoni (grandmother) used to tell her.",
+          "ko": "Keller의 수상 도서에 영감을 준 것은 그녀의 할머니가 그녀에게 이야기 해 주던 옛 설화였다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "Keller’s inspiration for her award-winning book",
+              "meaning": "Keller가 수상 도서를 쓰는 데 받은 영감은"
+            },
+            {
+              "word": "was an old folktale",
+              "meaning": "옛 설화였다"
+            },
+            {
+              "word": "that her halmoni (grandmother) used to tell her.",
+              "meaning": "그녀의 할머니가 그녀에게 이야기해 주곤 했던"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "inspiration",
+              "meaning": "영감",
+              "detail": "창작을 하게 만든 생각이나 자극이에요."
+            },
+            {
+              "term": "used to",
+              "meaning": "하곤 했다",
+              "detail": "과거의 습관을 말하며 뒤에 동사원형이 와요."
+            }
+          ],
+          "note": "주어의 중심은 inspiration, 동사는 was예요. that절은 an old folktale을 꾸미며, tell의 이야기 내용에 해당하는 목적어가 관계대명사로 연결되어 있어요."
+        },
+        {
+          "no": 6,
+          "en": "It is called “The Sun and the Moon,” and it is about a brother, a sister, and a tiger.",
+          "ko": "그것은 ‘해님 달님’이라고 불리는데, 오빠와 여동생, 그 리고 호랑이에 관한 내용이다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "It is called “The Sun and the Moon,”",
+              "meaning": "그 설화는 ‘해님 달님’이라고 불린다"
+            },
+            {
+              "word": "and it is about a brother, a sister, and a tiger.",
+              "meaning": "그리고 오빠와 여동생, 호랑이에 관한 이야기이다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "be called",
+              "meaning": "라고 불리다",
+              "detail": "이름을 말하는 수동 표현이에요."
+            }
+          ],
+          "note": "It은 앞 문장의 옛 설화를 가리켜요. is called는 수동태이고, about 뒤의 세 명사는 and로 연결되어 있어요."
+        },
+        {
+          "no": 7,
+          "en": "Keller wanted to revive the public’s interest in tigers by writing her own book.",
+          "ko": "Keller 는 그녀 자신의 책을 씀으로써 호랑이에 대한 대중의 흥미를 되살리고 싶어 했다.",
+          "pdf_page": 2,
+          "printed_page": "2",
+          "chunks": [
+            {
+              "word": "Keller wanted to revive the public’s interest in tigers",
+              "meaning": "Keller는 호랑이에 대한 대중의 관심을 되살리고 싶어 했다"
+            },
+            {
+              "word": "by writing her own book.",
+              "meaning": "자신의 책을 씀으로써"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "revive",
+              "meaning": "되살리다",
+              "detail": "약해진 관심을 다시 일으킨다는 뜻이에요."
+            },
+            {
+              "term": "by -ing",
+              "meaning": "함으로써",
+              "detail": "어떤 일을 하는 방법을 나타내요."
+            }
+          ],
+          "note": "wanted 뒤의 to revive는 무엇을 원했는지 설명해요. by writing은 그 목적을 이루는 방법을 나타내요."
+        }
+      ],
+      "title": "Tae Keller의 책과 한국 설화",
+      "summary": "Tae Keller는 할머니에게 들은 설화에서 영감을 받아 책을 썼고, 호랑이에 대한 대중의 관심을 되살리고자 했습니다."
+    },
+    {
+      "id": "p4-reading2",
+      "label": "본문 2",
+      "source": "4",
+      "sentences": [
+        {
+          "no": 1,
+          "en": "How is the tiger related to Korean culture?",
+          "ko": "호랑이는 한국의 문화와 어떻게 연 관되는가?",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "How",
+              "meaning": "어떻게"
+            },
+            {
+              "word": "is the tiger related to Korean culture?",
+              "meaning": "호랑이는 한국 문화와 관련되어 있는가"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "be related to",
+              "meaning": "와 관련이 있다",
+              "detail": "두 대상 사이의 관계를 나타내요."
+            }
+          ],
+          "note": "How로 관계의 방식을 물어요. 의문문이므로 is가 주어 the tiger보다 앞에 있어요."
+        },
+        {
+          "no": 2,
+          "en": "Long ago, tigers were so abundant in Korea that people often called the country the “Land of Tigers.”",
+          "ko": "오래전, 한국에는 호랑이 가 매우 많아서 사람들은 종종 그 나라 를 ‘호랑이의 땅’이라고 불렀다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "Long ago,",
+              "meaning": "오래전"
+            },
+            {
+              "word": "tigers were so abundant in Korea",
+              "meaning": "한국에는 호랑이가 매우 많았다"
+            },
+            {
+              "word": "that people often called the country the “Land of Tigers.”",
+              "meaning": "그래서 사람들은 종종 그 나라를 ‘호랑이의 땅’이라고 불렀다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "abundant",
+              "meaning": "풍부한, 많은",
+              "detail": "호랑이의 수가 많았다는 뜻이에요."
+            },
+            {
+              "term": "call A B",
+              "meaning": "A를 B라고 부르다",
+              "detail": "나라를 특정한 이름으로 불렀어요."
+            }
+          ],
+          "note": "so abundant that은 ‘매우 많아서 …하다’라는 정도와 결과를 연결해요. called 뒤에서 the country가 목적어, the “Land of Tigers”가 목적격보어예요."
+        },
+        {
+          "no": 3,
+          "en": "It is estimated that tigers lived in Korea for at least 100,000 years.",
+          "ko": "호랑 이는 한국에 적어도 십만 년을 살았다고 추정된다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "It is estimated",
+              "meaning": "추정된다"
+            },
+            {
+              "word": "that tigers lived in Korea",
+              "meaning": "호랑이가 한국에 살았다고"
+            },
+            {
+              "word": "for at least 100,000 years.",
+              "meaning": "적어도 십만 년 동안"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "estimate",
+              "meaning": "추정하다",
+              "detail": "확인한 단서를 바탕으로 어림잡는다는 뜻이에요."
+            },
+            {
+              "term": "at least",
+              "meaning": "적어도",
+              "detail": "최소한의 수량이나 기간을 나타내요."
+            }
+          ],
+          "note": "It은 가주어이고 that절이 실제 추정 내용이에요. is estimated는 ‘추정된다’라는 수동태예요."
+        },
+        {
+          "no": 4,
+          "en": "The first appearance of a tiger in Korean culture dates back to the rock art of the Bronze Age.",
+          "ko": "한국 문화에서 호랑이의 첫 번째 등장은 청동기 시대의 바위 그 림으로 거슬러 올라간다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "The first appearance of a tiger in Korean culture",
+              "meaning": "한국 문화에서 호랑이의 첫 등장은"
+            },
+            {
+              "word": "dates back to the rock art of the Bronze Age.",
+              "meaning": "청동기 시대의 바위 그림까지 거슬러 올라간다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "date back to",
+              "meaning": "까지 거슬러 올라가다",
+              "detail": "기원이나 시작 시점을 말해요."
+            },
+            {
+              "term": "Bronze Age",
+              "meaning": "청동기 시대",
+              "detail": "청동기를 사용하던 시대예요."
+            }
+          ],
+          "note": "주어의 중심은 단수 명사 appearance이므로 dates가 쓰였어요. of a tiger와 in Korean culture는 어떤 등장인지 구체화해요."
+        },
+        {
+          "no": 5,
+          "en": "It depicts people hunting various animals, including tigers.",
+          "ko": "그것은 호 랑이를 포함하여 다양한 동물을 사냥하 는 사람들을 묘사한다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "It depicts people",
+              "meaning": "그 바위 그림은 사람들을 묘사한다"
+            },
+            {
+              "word": "hunting various animals,",
+              "meaning": "다양한 동물을 사냥하는"
+            },
+            {
+              "word": "including tigers.",
+              "meaning": "호랑이를 포함하여"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "depict",
+              "meaning": "묘사하다",
+              "detail": "그림으로 어떤 모습을 보여 준다는 뜻이에요."
+            },
+            {
+              "term": "including",
+              "meaning": "을 포함하여",
+              "detail": "여러 동물 중 호랑이도 들어간다는 말이에요."
+            }
+          ],
+          "note": "It은 앞 문장의 바위 그림을 가리켜요. hunting various animals는 people의 행동을 설명하는 현재분사구예요."
+        },
+        {
+          "no": 6,
+          "en": "Since then, tigers have appeared in many aspects of Korean culture, from legends to art and musical instruments.",
+          "ko": "그때부터, 호 랑이는 전설에서부터 미술과 악기에 이 르기까지 한국 문화의 많은 측면에 등장 해 왔다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "Since then,",
+              "meaning": "그때부터"
+            },
+            {
+              "word": "tigers have appeared in many aspects of Korean culture,",
+              "meaning": "호랑이는 한국 문화의 많은 측면에 등장해 왔다"
+            },
+            {
+              "word": "from legends to art and musical instruments.",
+              "meaning": "전설에서부터 미술과 악기에 이르기까지"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "aspect",
+              "meaning": "측면, 영역",
+              "detail": "문화의 여러 부분을 가리켜요."
+            },
+            {
+              "term": "from A to B",
+              "meaning": "A에서 B까지",
+              "detail": "다양한 영역의 범위를 보여 줘요."
+            }
+          ],
+          "note": "Since then과 have appeared가 과거부터 현재까지 이어진 등장을 나타내요. from 뒤의 legends와 to 뒤의 art and musical instruments를 연결해 읽어요."
+        },
+        {
+          "no": 7,
+          "en": "Some of you may have heard Korean folktales featuring tigers.",
+          "ko": "여러분 중 일부는 호랑이가 등장하 는 한국 설화를 들어 봤을지도 모른다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "Some of you",
+              "meaning": "여러분 중 일부는"
+            },
+            {
+              "word": "may have heard Korean folktales",
+              "meaning": "한국 설화를 들어 봤을지도 모른다"
+            },
+            {
+              "word": "featuring tigers.",
+              "meaning": "호랑이가 등장하는"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "folktale",
+              "meaning": "설화, 민간 이야기",
+              "detail": "사람들 사이에서 전해 내려오는 이야기예요."
+            },
+            {
+              "term": "feature",
+              "meaning": "등장시키다",
+              "detail": "이야기에서 호랑이를 다룬다는 뜻이에요."
+            }
+          ],
+          "note": "may have heard는 과거에 들어 본 경험에 대한 추측이에요. featuring tigers는 Korean folktales를 꾸미는 현재분사구예요."
+        },
+        {
+          "no": 8,
+          "en": "In fact, approximately forty percent of Korean folktales about animals include a tiger.",
+          "ko": "사실, 동물에 대한 한국 설화의 약 40%가 호랑이를 포함한다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "In fact,",
+              "meaning": "사실"
+            },
+            {
+              "word": "approximately forty percent of Korean folktales about animals",
+              "meaning": "동물에 관한 한국 설화의 약 40퍼센트는"
+            },
+            {
+              "word": "include a tiger.",
+              "meaning": "호랑이를 포함한다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "approximately",
+              "meaning": "대략, 약",
+              "detail": "정확한 수치가 아닌 어림값임을 나타내요."
+            },
+            {
+              "term": "include",
+              "meaning": "포함하다",
+              "detail": "설화에 호랑이가 등장한다는 말이에요."
+            }
+          ],
+          "note": "주어는 approximately부터 animals까지예요. percent of 뒤의 복수 명사 folktales에 맞춰 복수 동사 include를 썼어요."
+        },
+        {
+          "no": 9,
+          "en": "Tigers in Korean folktales are sometimes shown in a positive light and sometimes as foolish creatures.",
+          "ko": "한국 설 화에서 호랑이는 때로는 긍정적인 시각, 그리고 때로는 어리석은 존재로 보여진 다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "Tigers in Korean folktales",
+              "meaning": "한국 설화 속 호랑이는"
+            },
+            {
+              "word": "are sometimes shown in a positive light",
+              "meaning": "때로는 긍정적인 시각으로 그려진다"
+            },
+            {
+              "word": "and sometimes as foolish creatures.",
+              "meaning": "그리고 때로는 어리석은 존재로 그려진다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "in a positive light",
+              "meaning": "긍정적인 시각으로",
+              "detail": "어떤 대상을 좋게 바라보는 관점을 나타내요."
+            },
+            {
+              "term": "foolish",
+              "meaning": "어리석은",
+              "detail": "판단이 현명하지 못하다는 뜻이에요."
+            }
+          ],
+          "note": "are shown은 ‘보여진다, 그려진다’라는 수동태예요. 두 sometimes가 호랑이의 서로 다른 두 모습을 대조해요."
+        },
+        {
+          "no": 10,
+          "en": "For example, in one story, a tiger helps a human become rich after the human saves the tiger’s life.",
+          "ko": "예를 들어, 한 이야기에서, 호랑 이는 한 인간이 그 호랑이의 생명을 구 해 준 이후 그가 부유해지도록 돕는다.",
+          "pdf_page": 4,
+          "printed_page": "4",
+          "chunks": [
+            {
+              "word": "For example, in one story,",
+              "meaning": "예를 들어 한 이야기에서는"
+            },
+            {
+              "word": "a tiger helps a human become rich",
+              "meaning": "호랑이가 한 사람이 부자가 되도록 돕는다"
+            },
+            {
+              "word": "after the human saves the tiger’s life.",
+              "meaning": "그 사람이 호랑이의 생명을 구해 준 후에"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "help A become B",
+              "meaning": "A가 B가 되도록 돕다",
+              "detail": "help 뒤에서 become이 목적어의 행동을 설명해요."
+            },
+            {
+              "term": "save a life",
+              "meaning": "생명을 구하다",
+              "detail": "목숨을 잃지 않게 도와준다는 뜻이에요."
+            }
+          ],
+          "note": "helps 뒤의 a human이 목적어, become rich가 목적격보어예요. after절은 호랑이가 돕기 전에 일어난 사건을 설명해요."
+        }
+      ],
+      "title": "한국 문화에 나타난 호랑이",
+      "summary": "호랑이는 오래전부터 한국에 살았으며, 바위 그림과 설화 등 문화의 여러 영역에 등장했습니다."
+    },
+    {
+      "id": "p7-reading3",
+      "label": "본문 3",
+      "source": "7",
+      "sentences": [
+        {
+          "no": 1,
+          "en": "In another story, a tiger hears a mother tell her crying baby, “Don’t cry. Here’s a gotgam.”",
+          "ko": "또 다른 이야기에서, 호랑이는 한 어머니가 울고 있는 자신의 아기에게 “울지 마. 여기 곶감이 있단다.”라고 말 하는 것을 듣는다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "In another story,",
+              "meaning": "또 다른 이야기에서는"
+            },
+            {
+              "word": "a tiger hears a mother tell her crying baby,",
+              "meaning": "호랑이가 한 어머니가 우는 아기에게 말하는 것을 듣는다"
+            },
+            {
+              "word": "“Don’t cry. Here’s a gotgam.”",
+              "meaning": "‘울지 마. 여기 곶감이 있단다.’라고"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "hear A do",
+              "meaning": "A가 하는 것을 듣다",
+              "detail": "hear 뒤의 동사원형 tell에 주목해요."
+            },
+            {
+              "term": "crying",
+              "meaning": "울고 있는",
+              "detail": "바로 뒤의 baby를 꾸며요."
+            }
+          ],
+          "note": "hears의 목적어는 a mother이고 tell이 목적격보어예요. Don’t cry는 부정 명령문이며 Here’s는 Here is를 줄인 말이에요."
+        },
+        {
+          "no": 2,
+          "en": "Because the baby stops crying, the tiger mistakenly thinks the gotgam is a very scary creature and runs away.",
+          "ko": "그 아기가 울기를 멈추기 때문에, 호랑이는 그 곶감이 매 우 무서운 생명체라고 잘못 생각하고 달 아난다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "Because the baby stops crying,",
+              "meaning": "아기가 울음을 멈추기 때문에"
+            },
+            {
+              "word": "the tiger mistakenly thinks",
+              "meaning": "호랑이는 잘못 생각한다"
+            },
+            {
+              "word": "the gotgam is a very scary creature",
+              "meaning": "곶감이 매우 무서운 생명체라고"
+            },
+            {
+              "word": "and runs away.",
+              "meaning": "그리고 달아난다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "stop -ing",
+              "meaning": "하던 일을 멈추다",
+              "detail": "crying을 목적어로 받아 울음을 그친다는 뜻이에요."
+            },
+            {
+              "term": "run away",
+              "meaning": "달아나다",
+              "detail": "호랑이가 무서워 도망치는 행동이에요."
+            }
+          ],
+          "note": "Because절은 호랑이가 오해하는 이유예요. thinks 뒤에는 생각의 내용을 나타내는 that이 생략되어 있고, thinks와 runs가 같은 주어를 공유해요."
+        },
+        {
+          "no": 3,
+          "en": "It seems that people at the time had conflicting feelings about tigers.",
+          "ko": "그 당시 사람들은 호랑이에 대해 상충되는 감정을 지니고 있었던 것 으로 보인다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "It seems",
+              "meaning": "처럼 보인다"
+            },
+            {
+              "word": "that people at the time had conflicting feelings about tigers.",
+              "meaning": "당시 사람들이 호랑이에 대해 상충되는 감정을 지녔던 것"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "conflicting",
+              "meaning": "상충되는",
+              "detail": "서로 반대되어 함께 어울리기 어려운 감정을 말해요."
+            },
+            {
+              "term": "at the time",
+              "meaning": "그 당시에",
+              "detail": "앞에서 다루는 과거 시점을 뜻해요."
+            }
+          ],
+          "note": "It seems that은 ‘…인 것 같다’라는 표현이에요. seems는 현재의 판단이고 had는 과거 사람들이 지녔던 감정을 말해요."
+        },
+        {
+          "no": 4,
+          "en": "They had respect for tigers’ power and courage.",
+          "ko": "그들은 호랑이의 힘과 용기에 대한 존경심이 있었다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "They",
+              "meaning": "그들은"
+            },
+            {
+              "word": "had respect for tigers’ power and courage.",
+              "meaning": "호랑이의 힘과 용기에 대해 존경심을 지녔다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "respect",
+              "meaning": "존경심",
+              "detail": "여기서는 동사가 아닌 명사예요."
+            },
+            {
+              "term": "courage",
+              "meaning": "용기",
+              "detail": "두려움에 맞서는 힘을 뜻해요."
+            }
+          ],
+          "note": "They는 당시 사람들을 가리켜요. for 뒤에서 power와 courage가 and로 연결되어 존경의 대상을 설명해요."
+        },
+        {
+          "no": 5,
+          "en": "However, they were also scared of tigers because being injured or even killed by tigers was common in the past.",
+          "ko": "그러 나, 과거에는 호랑이에게 상처를 입거나 심지어 죽임을 당하는 일이 흔했기 때문 에 그들은 호랑이를 무서워하기도 했다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "However, they were also scared of tigers",
+              "meaning": "그러나 그들은 호랑이를 무서워하기도 했다"
+            },
+            {
+              "word": "because being injured or even killed by tigers",
+              "meaning": "호랑이에게 다치거나 심지어 죽임을 당하는 것이"
+            },
+            {
+              "word": "was common in the past.",
+              "meaning": "과거에는 흔했기 때문에"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "be scared of",
+              "meaning": "을 무서워하다",
+              "detail": "두려움의 대상을 of 뒤에 써요."
+            },
+            {
+              "term": "injure",
+              "meaning": "다치게 하다",
+              "detail": "being injured는 다치는 일을 뜻해요."
+            }
+          ],
+          "note": "because절의 주어는 being injured or even killed by tigers라는 동명사구예요. killed 앞에는 being이 공통으로 걸리며, 그 일을 하나로 보아 was를 썼어요."
+        },
+        {
+          "no": 6,
+          "en": "They may have made tigers into foolish characters in order to be less scared of them.",
+          "ko": "그들은 호랑이를 덜 무서워하기 위해 호랑이를 어리석은 캐릭터로 만들었을지 도 모른다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "They may have made tigers into foolish characters",
+              "meaning": "그들은 호랑이를 어리석은 캐릭터로 만들었을지도 모른다"
+            },
+            {
+              "word": "in order to be less scared of them.",
+              "meaning": "호랑이를 덜 무서워하기 위해"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "make A into B",
+              "meaning": "A를 B로 만들다",
+              "detail": "이야기 속에서 어떤 모습으로 표현했는지를 말해요."
+            },
+            {
+              "term": "in order to",
+              "meaning": "하기 위해",
+              "detail": "행동의 목적을 나타내요."
+            }
+          ],
+          "note": "may have made는 과거 행동에 대한 추측이에요. less는 scared의 정도를 낮추고, them은 tigers를 가리켜요."
+        },
+        {
+          "no": 7,
+          "en": "Tigers in Korea faced a decline in population due to hunting during the Joseon period and nearly went extinct during the Japanese colonial era.",
+          "ko": "한국의 호랑이들은 조선 시대 동안 사냥 때문에 개체 수 감소에 직면했고, 일제 강점기 동안 거의 멸종에 이르렀 다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "Tigers in Korea faced a decline in population",
+              "meaning": "한국의 호랑이는 개체 수 감소에 직면했다"
+            },
+            {
+              "word": "due to hunting during the Joseon period",
+              "meaning": "조선 시대의 사냥 때문에"
+            },
+            {
+              "word": "and nearly went extinct during the Japanese colonial era.",
+              "meaning": "그리고 일제 강점기에 거의 멸종에 이르렀다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "decline",
+              "meaning": "감소",
+              "detail": "여기서는 개체 수가 줄어드는 현상을 뜻해요."
+            },
+            {
+              "term": "go extinct",
+              "meaning": "멸종되다",
+              "detail": "go 뒤의 형용사는 변화한 상태를 나타내요."
+            }
+          ],
+          "note": "주어 Tigers에 faced와 went가 and로 연결되어 있어요. due to 뒤에는 원인인 hunting이, during 뒤에는 각 시대가 와요."
+        },
+        {
+          "no": 8,
+          "en": "With the disappearance of tigers in Korea, their use as a symbol of the nation faded away.",
+          "ko": "한국에서 호랑이가 사라지면서, 국가의 상징으로서의 그들의 용도도 희 미해졌다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "With the disappearance of tigers in Korea,",
+              "meaning": "한국에서 호랑이가 사라짐에 따라"
+            },
+            {
+              "word": "their use as a symbol of the nation",
+              "meaning": "국가의 상징으로서 호랑이가 쓰이는 일도"
+            },
+            {
+              "word": "faded away.",
+              "meaning": "점차 희미해졌다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "disappearance",
+              "meaning": "사라짐",
+              "detail": "호랑이가 자취를 감추는 일을 뜻해요."
+            },
+            {
+              "term": "fade away",
+              "meaning": "점차 사라지다",
+              "detail": "상징으로 쓰이는 일이 약해졌다는 뜻이에요."
+            }
+          ],
+          "note": "With로 시작하는 전치사구는 변화를 둘러싼 상황을 제시해요. 주어는 their use이고 as a symbol of the nation이 어떤 용도인지 설명해요."
+        },
+        {
+          "no": 9,
+          "en": "However, their symbolism was revived in modern times through their selection as the mascot for both Olympics hosted by Korea.",
+          "ko": "그러나, 한국에서 열린 두 올림픽의 마스코트로 선정되면서 그들의 상징성이 현대에 되살아났다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "However, their symbolism was revived in modern times",
+              "meaning": "그러나 호랑이의 상징성은 현대에 되살아났다"
+            },
+            {
+              "word": "through their selection as the mascot",
+              "meaning": "마스코트로 선정됨으로써"
+            },
+            {
+              "word": "for both Olympics hosted by Korea.",
+              "meaning": "한국에서 개최된 두 올림픽의"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "symbolism",
+              "meaning": "상징성",
+              "detail": "호랑이가 국가를 대표하는 의미를 말해요."
+            },
+            {
+              "term": "selection",
+              "meaning": "선정",
+              "detail": "마스코트로 뽑힌 일을 명사로 표현했어요."
+            }
+          ],
+          "note": "was revived는 ‘되살아났다’라는 수동태예요. hosted by Korea는 both Olympics를 뒤에서 꾸미는 과거분사구예요."
+        },
+        {
+          "no": 10,
+          "en": "Hodori was the mascot for the Seoul Summer Olympics in 1988.",
+          "ko": "호돌이 는 1988년 서울 하계 올림픽의 마스코 트였다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "Hodori was the mascot",
+              "meaning": "호돌이는 마스코트였다"
+            },
+            {
+              "word": "for the Seoul Summer Olympics in 1988.",
+              "meaning": "1988년 서울 하계 올림픽의"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "mascot",
+              "meaning": "마스코트",
+              "detail": "행사를 대표하는 상징 캐릭터예요."
+            },
+            {
+              "term": "Summer Olympics",
+              "meaning": "하계 올림픽",
+              "detail": "여름철 종목을 중심으로 열리는 올림픽이에요."
+            }
+          ],
+          "note": "Hodori가 주어, was가 동사, the mascot이 주격보어예요. for 뒤의 표현은 어느 행사의 마스코트인지 알려 줘요."
+        },
+        {
+          "no": 11,
+          "en": "It was a Siberian tiger, which represents courage.",
+          "ko": "그것은 시베리안 호랑이였는 데, 그들은 용기를 상징한다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "It was a Siberian tiger,",
+              "meaning": "그것은 시베리안 호랑이였다"
+            },
+            {
+              "word": "which represents courage.",
+              "meaning": "그리고 시베리안 호랑이는 용기를 상징한다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "represent",
+              "meaning": "상징하다",
+              "detail": "어떤 의미를 나타내는지 말해요."
+            },
+            {
+              "term": "Siberian tiger",
+              "meaning": "시베리안 호랑이",
+              "detail": "호돌이가 어떤 호랑이를 바탕으로 했는지 알려 줘요."
+            }
+          ],
+          "note": "쉼표 뒤의 which절은 a Siberian tiger에 설명을 덧붙여요. 제공 해석에는 ‘그들은’이라고 되어 있지만 영어 관계절의 주어는 단수 which이며, 제공 해석은 원문 그대로 보존했어요."
+        },
+        {
+          "no": 12,
+          "en": "The PyeongChang Winter Olympics in 2018 created Soohorang, a white tiger, as its mascot.",
+          "ko": "2018년 평창 동계 올림픽은 백호인 수호랑을 그 것의 마스코트로 만들었다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "The PyeongChang Winter Olympics in 2018",
+              "meaning": "2018년 평창 동계 올림픽은"
+            },
+            {
+              "word": "created Soohorang, a white tiger,",
+              "meaning": "백호인 수호랑을 만들었다"
+            },
+            {
+              "word": "as its mascot.",
+              "meaning": "자신의 마스코트로"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "white tiger",
+              "meaning": "백호",
+              "detail": "흰색 털을 가진 호랑이예요."
+            },
+            {
+              "term": "as",
+              "meaning": "으로",
+              "detail": "수호랑에게 부여한 역할을 나타내요."
+            }
+          ],
+          "note": "Soohorang과 a white tiger는 같은 대상을 가리키는 동격 관계예요. its는 평창 동계 올림픽을 가리켜요."
+        },
+        {
+          "no": 13,
+          "en": "White tigers are considered sacred guardians.",
+          "ko": "백호는 신성한 수호자로 여겨진다.",
+          "pdf_page": 7,
+          "printed_page": "7",
+          "chunks": [
+            {
+              "word": "White tigers",
+              "meaning": "백호는"
+            },
+            {
+              "word": "are considered sacred guardians.",
+              "meaning": "신성한 수호자로 여겨진다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "sacred",
+              "meaning": "신성한",
+              "detail": "특별히 거룩하고 소중하게 여겨진다는 뜻이에요."
+            },
+            {
+              "term": "guardian",
+              "meaning": "수호자",
+              "detail": "지켜 주는 존재를 가리켜요."
+            }
+          ],
+          "note": "consider A B는 ‘A를 B로 여기다’라는 구조예요. 여기서는 White tigers를 주어로 한 수동태 are considered가 쓰였어요."
+        }
+      ],
+      "title": "두려움과 존경에서 국가의 상징으로",
+      "summary": "설화 속 호랑이는 사람들의 존경과 두려움을 반영합니다. 개체 수 감소로 약해졌던 상징성은 올림픽 마스코트를 통해 되살아났습니다."
+    },
+    {
+      "id": "p12-reading4",
+      "label": "본문 4",
+      "source": "12",
+      "sentences": [
+        {
+          "no": 1,
+          "en": "Tigers are also mentioned in the K-pop song “Tiger is Coming.”",
+          "ko": "호랑이는 또한 한국 대중가요 ‘범 내 려온다’에도 언급된다.",
+          "pdf_page": 12,
+          "printed_page": "12",
+          "chunks": [
+            {
+              "word": "Tigers are also mentioned",
+              "meaning": "호랑이는 또한 언급된다"
+            },
+            {
+              "word": "in the K-pop song “Tiger is Coming.”",
+              "meaning": "한국 대중가요 ‘범 내려온다’에서"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "mention",
+              "meaning": "언급하다",
+              "detail": "대화나 노래에서 어떤 대상을 말한다는 뜻이에요."
+            }
+          ],
+          "note": "are mentioned는 호랑이가 언급되는 대상임을 보여 주는 수동태예요. 노래 제목 안의 is Coming은 현재진행형이에요."
+        },
+        {
+          "no": 2,
+          "en": "One verse of the song is a reinterpreted version of “Sugungga,” which is a traditional Korean song.",
+          "ko": "이 노래의 한 구절(가사)은 ‘수궁가’의 재해석판인데, 수 궁가는 한국의 전통 가곡이다.",
+          "pdf_page": 12,
+          "printed_page": "12",
+          "chunks": [
+            {
+              "word": "One verse of the song",
+              "meaning": "그 노래의 한 구절은"
+            },
+            {
+              "word": "is a reinterpreted version of “Sugungga,”",
+              "meaning": "‘수궁가’를 재해석한 버전이다"
+            },
+            {
+              "word": "which is a traditional Korean song.",
+              "meaning": "그리고 수궁가는 한국의 전통 가곡이다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "verse",
+              "meaning": "노래의 한 구절",
+              "detail": "여기서는 노래 가사의 일부를 뜻해요."
+            },
+            {
+              "term": "reinterpret",
+              "meaning": "재해석하다",
+              "detail": "기존 작품을 새롭게 해석한다는 뜻이에요."
+            }
+          ],
+          "note": "주어의 중심은 단수 명사 verse여서 is를 썼어요. reinterpreted는 version을 꾸미고, which절은 Sugungga에 설명을 덧붙여요."
+        },
+        {
+          "no": 3,
+          "en": "The song drew worldwide attention, and its video was viewed millions of times online.",
+          "ko": "그 노 래는 세계적인 주목을 끌었고, 그것의 영상은 온라인에서 수백만 회 시청되었다.",
+          "pdf_page": 12,
+          "printed_page": "12",
+          "chunks": [
+            {
+              "word": "The song drew worldwide attention,",
+              "meaning": "그 노래는 세계적인 관심을 끌었다"
+            },
+            {
+              "word": "and its video was viewed millions of times online.",
+              "meaning": "그리고 그 영상은 온라인에서 수백만 회 시청되었다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "draw attention",
+              "meaning": "관심을 끌다",
+              "detail": "drew는 draw의 과거형이에요."
+            },
+            {
+              "term": "millions of",
+              "meaning": "수백만의",
+              "detail": "정확한 수 대신 매우 큰 수를 나타내요."
+            }
+          ],
+          "note": "and가 두 절을 연결해요. 앞 절은 능동태 drew, 뒤 절은 수동태 was viewed이며 its는 그 노래를 가리켜요."
+        }
+      ],
+      "title": "세계가 주목한 범 내려온다",
+      "summary": "전통 가곡 수궁가를 재해석한 노래 범 내려온다는 전 세계의 관심을 모았습니다."
+    },
+    {
+      "id": "p13-reading5",
+      "label": "본문 5",
+      "source": "13",
+      "sentences": [
+        {
+          "no": 1,
+          "en": "These days, only a few wild tigers have been reported to be living in North Korea.",
+          "ko": "오늘날, 단지 소수의 야생 호랑이만 이 북한에 살고 있다고 보고되어 왔다.",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "chunks": [
+            {
+              "word": "These days,",
+              "meaning": "오늘날"
+            },
+            {
+              "word": "only a few wild tigers",
+              "meaning": "단지 소수의 야생 호랑이만이"
+            },
+            {
+              "word": "have been reported to be living in North Korea.",
+              "meaning": "북한에 살고 있다고 보고되어 왔다"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "a few",
+              "meaning": "소수의, 몇몇의",
+              "detail": "복수 명사와 함께 쓰여 적지만 존재함을 나타내요."
+            },
+            {
+              "term": "wild",
+              "meaning": "야생의",
+              "detail": "사람이 기르지 않는 상태를 말해요."
+            }
+          ],
+          "note": "have been reported는 현재완료 수동태예요. to be living은 보고된 내용 속에서 살아가는 상태가 진행 중임을 나타내요."
+        },
+        {
+          "no": 2,
+          "en": "However, the history, stories, and cultural meaning of tigers still have a place among modern Korean people.",
+          "ko": "그러나, 호랑이의 역사, 이야기, 그리 고 문화적 의미는 현대 한국 사람들 사 이에 여전히 자리하고 있다.",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "chunks": [
+            {
+              "word": "However, the history, stories, and cultural meaning of tigers",
+              "meaning": "그러나 호랑이의 역사와 이야기, 문화적 의미는"
+            },
+            {
+              "word": "still have a place",
+              "meaning": "여전히 자리를 차지하고 있다"
+            },
+            {
+              "word": "among modern Korean people.",
+              "meaning": "현대 한국 사람들 사이에서"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "have a place",
+              "meaning": "자리를 차지하다",
+              "detail": "여기서는 문화적 의미가 여전히 남아 있다는 뜻이에요."
+            },
+            {
+              "term": "among",
+              "meaning": "사이에서",
+              "detail": "여러 사람들 속에 존재함을 나타내요."
+            }
+          ],
+          "note": "history, stories, and cultural meaning이 and로 연결된 주어예요. 복수로 취급하므로 동사는 have이며 still이 지속을 강조해요."
+        },
+        {
+          "no": 3,
+          "en": "Who can deny that the tiger is a symbol of Korea?",
+          "ko": "호랑이가 한국의 상징이라는 점을 누가 부정할 수 있을까?",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "chunks": [
+            {
+              "word": "Who can deny",
+              "meaning": "누가 부정할 수 있을까"
+            },
+            {
+              "word": "that the tiger is a symbol of Korea?",
+              "meaning": "호랑이가 한국의 상징이라는 것을"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "deny",
+              "meaning": "부정하다",
+              "detail": "어떤 사실을 인정하지 않는다는 뜻이에요."
+            },
+            {
+              "term": "symbol",
+              "meaning": "상징",
+              "detail": "어떤 나라나 생각을 대표하는 존재예요."
+            }
+          ],
+          "note": "Who가 주어이므로 별도의 주어와 동사 자리 바꿈이 없어요. that절은 deny의 목적어이며, 이 질문은 사실상 누구도 부정할 수 없다는 뜻을 강조해요."
+        },
+        {
+          "no": 4,
+          "en": "In 2021, the National Folk Museum of Korea published a book that collects all the stories about tigers in Korea.",
+          "ko": "2021년에, 국립 민속 박물관 은 한국의 호랑이에 관한 모든 이야기를 모은 책을 출판했다.",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "chunks": [
+            {
+              "word": "In 2021,",
+              "meaning": "2021년에"
+            },
+            {
+              "word": "the National Folk Museum of Korea published a book",
+              "meaning": "국립 민속 박물관은 책을 출판했다"
+            },
+            {
+              "word": "that collects all the stories about tigers in Korea.",
+              "meaning": "한국의 호랑이에 관한 모든 이야기를 모은"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "collect",
+              "meaning": "모으다",
+              "detail": "여러 이야기를 한곳에 모았다는 뜻이에요."
+            },
+            {
+              "term": "folk",
+              "meaning": "민속의",
+              "detail": "전통 생활과 문화를 나타내는 말이에요."
+            }
+          ],
+          "note": "that절은 앞의 a book을 꾸미는 관계절이에요. that이 관계절 안에서 주어 역할을 하고 단수 선행사 a book에 맞춰 collects를 썼어요."
+        },
+        {
+          "no": 5,
+          "en": "How about looking for tigers around you now?",
+          "ko": "이제 여러분 주 변에서 호랑이를 찾아보는 것은 어떨까?",
+          "pdf_page": 13,
+          "printed_page": "13",
+          "chunks": [
+            {
+              "word": "How about looking for tigers",
+              "meaning": "호랑이를 찾아보는 것은 어떨까"
+            },
+            {
+              "word": "around you now?",
+              "meaning": "이제 여러분 주변에서"
+            }
+          ],
+          "vocab": [
+            {
+              "term": "How about -ing?",
+              "meaning": "하는 것은 어떨까?",
+              "detail": "상대에게 행동을 제안하는 표현이에요."
+            },
+            {
+              "term": "look for",
+              "meaning": "찾다",
+              "detail": "주변에서 호랑이의 흔적이나 상징을 찾아보자는 말이에요."
+            }
+          ],
+          "note": "How about 뒤에는 동명사 looking이 와요. around you는 장소, now는 시간을 덧붙여요."
+        }
+      ],
+      "title": "오늘날에도 이어지는 호랑이의 의미",
+      "summary": "야생 호랑이의 수는 적지만, 호랑이는 이야기와 문화 속에서 한국의 상징으로 계속 자리하고 있습니다."
+    }
+  ],
+  "meta": {
+    "title": "의미 단위로 끊어 읽기 · 공통영어2 NE능률 Lesson 3",
+    "course": "공통영어2 · NE능률(민병천)",
+    "scope": "Lesson 3 · A Timeless Symbol of Korea · 본문 1–5 (38문장)",
+    "source_title": "공통영어2 NE능률(민병천) Lesson 3 내용정리 플러스",
+    "recap_expression": "make a deal with / date back to / have a place"
+  }
+}
